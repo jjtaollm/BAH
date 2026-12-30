@@ -151,6 +151,28 @@ header .cn{font-family:Georgia,"Times New Roman",serif;letter-spacing:.2px}
 
 @media(max-width:550px){header .cn{font-size:clamp(17px,5.8vw,26px)}header .en{font-size:13px;line-height:1.4;margin-top:5px}footer{gap:8px}}
 #products td,#products thead th{text-align:left}
+#products tbody td:nth-child(2){min-width:15em}
+#products td code,#help td code,.guide-files code{font:14px/1.65 Consolas,"Courier New",monospace;color:#184873}
+.guide-files{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 16px;margin:12px 0;padding:11px 15px;background:#f2f6fa}
+.guide-files dt{font-weight:bold;color:#244968}
+.guide-files dd{margin:0;min-width:0}
+.guide-files code{user-select:all}
+.guide-extra{border-block:1px solid #d8e3eb;margin:13px 0;padding:8px 0}
+.guide-extra summary{cursor:pointer;color:#164d84;font-weight:bold}
+.guide-extra[open] summary{margin-bottom:8px}
+.guide-extra p{margin-bottom:6px}
+main .guide-main{padding:10px 14px;background:#f0f6fa;border-left:3px solid #25577b;color:#153e60;text-align:left}
+main .guide-note{color:#445f75;font-size:14px}
+.guide-math{background:#f2f6fa;color:#123d62;margin:12px 0;padding:10px 16px;font:17px/1.9 Georgia,"Times New Roman",SimSun,serif;overflow-wrap:anywhere}
+.guide-math sub{font-size:.75em;line-height:0}
+@media(max-width:750px){
+  #products tbody td:nth-child(2){min-width:0}
+  #products td,#help td{padding:1px 0}
+  .guide-files{grid-template-columns:minmax(0,1fr);gap:0;padding:9px 12px}
+  .guide-files dt:not(:first-child){margin-top:6px}
+  .guide-math{padding:8px 10px;font-size:15px}
+  #products p,#help p{text-align:left}
+}
 /* Keep the original editorial layout. The monitor uses a wider chart column. */
 [hidden]{display:none!important}
 body.monitoring{width:100%;max-width:1340px}
@@ -344,6 +366,17 @@ body:has(#viewer[open]){overflow:hidden}
   #station-select {margin-left:auto}
 }
 
+.request-link{border:0;background:none;padding:0;cursor:pointer;color:#164d84;text-decoration:underline;text-underline-offset:3px;font:inherit}
+#stream-request{color:#203448;border:1px solid #91a7bb;width:min(500px,94vw);max-height:90vh;padding:22px;font:15px/1.55 Arial,"Microsoft YaHei",sans-serif}
+#stream-request::backdrop{background:rgba(10,27,46,.52)}
+#stream-request h2{margin:0;font-size:19px}
+#stream-request p{font-size:14px;color:#445f75}
+#stream-request label{display:block;margin:12px 0 4px}
+#stream-request input,#stream-request textarea{box-sizing:border-box;width:100%;color:inherit;background:white;font:inherit;border:1px solid #a8bacb;padding:6px 9px}
+#stream-request textarea{resize:vertical;min-height:10em}
+#stream-request .actions{display:flex;gap:10px;justify-content:flex-end;margin-top:15px}
+#stream-request button{color:#164d84;border:1px solid #315a7c;background:white;font:inherit;cursor:pointer;padding:6px 13px}
+#stream-request button.primary{color:white;background:#244d75}
 </style></head><body class="monitoring">
 <header>
 <div class="cn">BAH 产品服务</div>
@@ -361,14 +394,17 @@ body:has(#viewer[open]){overflow:hidden}
 <main>
 <section id="home" hidden>
 <h1>产品概况<small>Overview</small></h1>
-<p>BAH（B2b and HAS）产品系列包括北斗三号 PPP-B2b、Galileo HAS 原始产品和面向中国区域的精密定位增强产品。</p>
+<p>BAH（B2b and HAS）产品系列包括北斗三号 PPP-B2b、Galileo HAS 原始产品，和与之兼容的面向中国区域的精密定位实时增强产品。</p>
 <p><a href="#catalog">BAH-RAW 原始产品</a>包括原始电文、混合广播星历和解码后的轨道、钟差及码偏差。PPP-B2b 与 Galileo HAS 的解码产品按来源分别存放，便于独立评估两种服务。</p>
-<p><a href="#catalog">BAH-ENH 中国区域增强产品</a>利用中国区域观测数据解算，提供轨道、钟差、修正后的码偏差和估计的相位偏差，可用于区域 PPP-AR。</p>
+<p><a href="#catalog">BAH-ENH 中国区域增强产品</a>利用中国区域观测数据解算，提供轨道、钟差、修正后的码偏差和估计的实时相位偏差，可用于区域 PPP-AR。</p>
 <h2>文件更新与下载<small>Data Access</small></h2>
-<p>BAH 实时产品（RTS）按日归档。FTP 开放后，计划每小时更新一次当日累计数据。原始电文按 UTC 接收日期归档，轨道、钟差和偏差文件按 GPS 时间（GPST）归档。</p>
+<p>BAH 实时产品（RTS）按日归档。FTP 每 12 小时更新一次当日累计数据。原始电文按 UTC 接收日期归档，轨道、钟差和偏差文件按 GPS 时间（GPST）归档。</p>
 <p>可在<a href="#products">数据下载</a>页查看 FTP 目录结构。各类文件的格式、时间系统和轨道参考点见<a href="#help">使用说明</a>。</p>
 <h2>服务状态<small>Service Status</small></h2>
-<ul><li>FTP 下载尚未开放，可先查阅 FTP 目录结构。</li><li>BAH-ENH 每 5 秒解算一次，实时播发处于内部测试阶段。</li><li><a href="#monitor">性能监测</a>展示 29 个监测站的连续解和 30 分钟重启定位结果。产品调整及发布进展见<a href="#updates">维护记录</a>。</li></ul>
+<ul>
+<li>BAH-ENH 每 5 秒解算一次，实时播发产品已转为 IGS SSR 格式播发，包括实时轨道、钟差、伪距、相位偏差改正数，具体接入点可<button type="button" class="request-link" aria-haspopup="dialog" aria-controls="stream-request">在此申请</button>。</li>
+<li><a href="#monitor">性能监测</a>展示中国多个监测站的连续解和 30 分钟重启定位结果。产品调整及发布进展见<a href="#updates">维护记录</a>。</li>
+</ul>
 </section>
 <section id="updates" hidden><h1>维护记录<small>Product Updates</small></h1>
 <h2>2026 年 12 月 29 日</h2>
@@ -378,11 +414,11 @@ body:has(#viewer[open]){overflow:hidden}
   <h1>产品介绍</h1><table class="compare" aria-label="原始产品与中国区域增强产品对照">
     <thead><tr><th>对比项</th><th><b>BAH-RAW</b>原始产品</th><th><b>BAH-ENH</b>中国区域增强产品</th></tr></thead>
     <tbody>
-      <tr><th scope="row">处理方式</th><td>独立解码，保留原始参考点</td><td>利用中国区域观测数据解算</td></tr>
+      <tr><th scope="row">处理方式</th><td>独立解码，保留原始参考点</td><td>利用中国区域观测数据再解算</td></tr>
       <tr><th scope="row">轨道与钟差</th><td>SP3、CLK</td><td>SP3、CLK</td></tr>
       <tr class="bias"><th scope="row">偏差 BIA</th><td>仅码偏差</td><td>修正后的码偏差与估计的相位偏差</td></tr>
-      <tr><th scope="row">配套文件</th><td>原始电文 BIN、混合广播星历 NAV</td><td>原始电文和广播星历归入 RAW 目录</td></tr>
-      <tr><th scope="row">适用场景</th><td>电文回放、解码验证与原始产品评估</td><td>区域 PPP 与模糊度固定（PPP-AR）</td></tr>
+      <tr><th scope="row">配套文件</th><td>原始电文 BIN、混合广播星历 NAV</td><td>无</td></tr>
+      <tr><th scope="row">适用场景</th><td>电文回放、解码验证、原始产品评估与浮点 PPP 验证</td><td>区域浮点 PPP 验证与模糊度固定（PPP-AR）</td></tr>
     </tbody>
   </table>
   
@@ -390,31 +426,48 @@ body:has(#viewer[open]){overflow:hidden}
   <article>
     <h3>BAH-RAW　原始产品</h3>
     <p>分别解码 PPP-B2b 和 Galileo HAS 电文，保留各来源的原始参考点。轨道文件采用 SP3 格式，钟差文件采用 CLK 格式，BIA 文件仅含码偏差。</p>
-    <p>原始数据按 B2B、HAS 和 CNAV1 分为三种 BIN 文件，均采用 PPP1 封装。RAW 目录还包括混合广播星历 NAV，可用于电文回放和解码验证。</p>
+    <p>原始数据按 B2B、HAS 和 CNAV1 分为三种 BIN 文件，按天保存。RAW 目录还包括混合广播星历 NAV，可用于电文回放和解码验证。</p>
   </article>
   <article>
     <h3>BAH-ENH　中国区域增强产品</h3>
-    <p>中国区域增强产品利用区域观测数据，每 5 秒解算一次。实时播发目前处于内部测试阶段，尚未对外开放。</p>
+    <p>中国区域增强产品利用区域观测数据，每 5 秒解算一次。可<button type="button" class="request-link" aria-haspopup="dialog" aria-controls="stream-request">申请</button>获得开放数据流。</p>
     <p>增强产品包括轨道（SP3）、钟差（CLK）和偏差（BIA）文件。BIA 文件提供修正后的码偏差和估计的相位偏差，可用于区域 PPP-AR。</p>
   </article>
   <div class="links"><a href="#products">查看 FTP 目录 →</a><a href="#help">文件格式与参考点 →</a></div>
 </section>
 <section id="products" hidden>
 <h1>数据下载<small>Data Download</small></h1>
-<p>FTP 下载尚未开放。BAH-RAW 和 BAH-ENH 分别对应 RAW 和 APC 目录。</p>
-<h2>目录结构<small>Directory Structure</small></h2>
-<table aria-label="FTP 目录及内容">
-<thead><tr><th>FTP 目录</th><th>目录内容</th></tr></thead>
+<p>FTP 地址为 <code>ftp://119.96.227.190/BAH/</code>，根目录为 <code>/BAH/</code>。在中国区域开展 PPP 或 PPP-AR 定位，请从 <a href="#help">BAH-ENH</a> 下载同一天的轨道、钟差和偏差文件。独立评估 PPP-B2b 或 Galileo HAS 时，请从 BAH-RAW 选择对应来源。</p>
+<h2>FTP 目录<small>Directory Structure</small></h2>
+<table aria-label="BAH 产品的 FTP 目录与文件">
+<thead><tr><th scope="col">产品</th><th scope="col">目录</th><th scope="col">文件内容</th></tr></thead>
 <tbody>
-<tr><th scope="row"><code>/RAW/YYYY/DDD/</code></th><td>PPP-B2b 和 Galileo HAS 分别解码得到的轨道、钟差和码偏差</td></tr>
-<tr><th scope="row"><code>/RAW/YYYY/DDD/BIN/</code></th><td>PPP-B2b、HAS 和 CNAV1 原始电文</td></tr>
-<tr><th scope="row"><code>/RAW/YYYY/DDD/NAV/</code></th><td>混合广播星历</td></tr>
-<tr><th scope="row"><code>/APC/YYYY/DDD/</code></th><td>中国区域增强轨道、钟差、修正后的码偏差和估计的相位偏差</td></tr>
+<tr><th scope="row">BAH-ENH</th><td><code>/BAH/ENH/YYYY/DDD/</code></td><td>中国区域增强产品，含 GPS、Galileo 和北斗的轨道、钟差、码偏差和相位偏差。</td></tr>
+<tr><th scope="row">BAH-RAW</th><td><code>/BAH/RAW/YYYY/DDD/B2B/</code></td><td>PPP-B2b 解码产品，覆盖 GPS 和北斗。含轨道、钟差和码偏差。</td></tr>
+<tr><th scope="row">BAH-RAW</th><td><code>/BAH/RAW/YYYY/DDD/HAS/</code></td><td>Galileo HAS 解码产品，覆盖 GPS 和 Galileo。含轨道、钟差和码偏差。</td></tr>
+<tr><th scope="row">原始电文</th><td><code>/BAH/RAW/YYYY/DDD/BIN/</code></td><td>PPP-B2b 和 Galileo HAS 原始录包，以及北斗 CNAV1 电文。</td></tr>
+<tr><th scope="row">广播星历</th><td><code>/BAH/RAW/YYYY/DDD/NAV/</code></td><td>多系统混合广播星历和北斗 CNAV1 的 RINEX 4.02 兼容文件。</td></tr>
 </tbody></table>
-<h2>下载说明<small>Notes</small></h2>
-<ul><li>YYYY 为四位年份，DDD 为三位年积日，从 001 开始。</li>
-<li>原始电文按 UTC 接收日归档，轨道、钟差和偏差产品按 GPS 时间（GPST）归档。</li>
-<li>实时产品（RTS）按日归档。FTP 开放后，计划每小时更新一次当日累计数据。</li></ul>
+<p class="guide-note"><code>YYYY</code> 为四位年份，<code>DDD</code> 为三位年积日，从 001 开始。原始电文按 UTC 接收日归档，轨道、钟差和偏差按 GPS 时间（GPST）归档。</p>
+<h2>文件名示例<small>File Names</small></h2>
+<p>以 2026 年 12 月 29 日（年积日 363）为例，区域 PPP-AR 需要配套使用 <code>/BAH/ENH/2026/363/</code> 下的三个文件。</p>
+<dl class="guide-files">
+<dt>轨道</dt><dd><code>BAM0BAHRTS_20263630000_01D_05S_ORB.SP3.gz</code></dd>
+<dt>钟差</dt><dd><code>BAM0BAHRTS_20263630000_01D_05S_CLK.CLK.gz</code></dd>
+<dt>偏差</dt><dd><code>BAM0BAHRTS_20263630000_01D_00U_OSB.BIA.gz</code></dd>
+</dl>
+<details class="guide-extra">
+<summary>查看同日 BAH-RAW 文件名</summary>
+<p>PPP-B2b 和 Galileo HAS 解码文件分别使用 <code>BAM0B2BRTS</code> 和 <code>BAM0HASRTS</code> 前缀。轨道、钟差和偏差的文件名后缀同上，RAW 的 BIA 仅含码偏差。</p>
+<dl class="guide-files">
+<dt>BIN</dt><dd><code>B2B_2026363.bin</code><br><code>HAS_2026363.bin</code><br><code>CNAV1_2026363.bin.gz</code></dd>
+<dt>NAV</dt><dd><code>brdm3630.26p.gz</code><br><code>CNAV1_2026363.rnx.gz</code></dd>
+</dl>
+</details>
+<h2>更新与使用<small>Updates</small></h2>
+<p>FTP 每 12 小时更新一次。按北京时间，20:05 开始发布当天半日版，次日 08:05 开始发布前一天的日终版。各组文件可能分批到达。</p>
+<p><code>01D</code> 表示按日累计，半日版也使用这一标识。日终版沿用同名文件，请重新下载并整套替换，避免重复拼接。使用前请解压 <code>.gz</code> 文件，核对轨道、钟差的共同覆盖时段和偏差的有效区间。</p>
+<div class="links"><a href="#help">查看 APC 参考点与偏差改正方法 →</a></div>
 </section>
 <section id="monitor" aria-labelledby="monitor-heading">
 <h1 id="monitor-heading">定位性能监测 <small>BAH-ENH</small></h1>
@@ -479,7 +532,7 @@ body:has(#viewer[open]){overflow:hidden}
     <button class="image-open" hidden></button>
   </figure>
 </template>
-<p class="reading-note"><b>读图说明</b>　蓝线为 PPP 浮点解，红线为 PPP-AR。顶部色带按解算器状态 05 标记固定解。水平与高程的收敛门限分别为 10 cm 和 20 cm。日期及图内时间均采用 GPST（UTC + 18 秒），实际观测时段以图中标注为准。</p>
+<p class="reading-note"><b>读图说明</b>　蓝点为 PPP 浮点解，红点为 PPP-AR 固定解，紫色菱形为 PPP-AR 浮点解。三角形表示误差超出纵轴范围。顶部色带按解算器状态 05 标记固定解。水平与高程的收敛门限分别为 10 cm 和 20 cm。散点按图示间隔抽样，另保留 PPP-AR 全部浮点历元和各解算弧段首点。状态和统计按 1 秒数据计算。下图分色显示总用星数及各系统用星数，两种解用星数相同时合并显示，不同时用圆点表示 PPP、方点表示 PPP-AR。日期及图内时间均采用 GPST（UTC + 18 秒），实际观测时段以图中标注为准。</p>
 <dialog id="viewer" aria-labelledby="viewer-title">
   <div class="viewer-head">
     <b id="viewer-title"></b>
@@ -494,28 +547,141 @@ body:has(#viewer[open]){overflow:hidden}
 </dialog>
 </section>
 <section id="help" hidden>
-  <h1>使用说明</h1>
-  <h2>产品类型</h2>
-<p>BAH-RAW 和 BAH-ENH 均采用实时产品标识 RTS。BAH-RAW 按 PPP-B2b 和 Galileo HAS 分别提供解码产品，BAH-ENH 提供中国区域增强产品。</p>
-<h2>文件格式</h2>
-  <table aria-label="文件内容与适用范围">
-    <thead><tr><th>格式</th><th>文件内容</th><th>使用说明</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">BIN</th><td>原始二进制电文</td><td>按 PPP1 封装读取 B2B、HAS 或 CNAV1 电文。</td></tr>
-      <tr><th scope="row">NAV</th><td>混合广播星历</td><td>按卫星和历元匹配相应广播星历。</td></tr>
-      <tr><th scope="row">SP3</th><td>精密轨道</td><td>计算卫星位置，使用前核对轨道参考点。</td></tr>
-      <tr><th scope="row">CLK</th><td>卫星钟差</td><td>与同一产品系列的轨道、偏差配套使用。</td></tr>
-      <tr><th scope="row">BIA</th><td>信号偏差</td><td>按观测码选取偏差。仅中国区域增强产品包含估计的相位偏差。</td></tr>
-    </tbody>
-  </table>
-  <h2>轨道参考点</h2>
-  <p>RAW 保留各来源的参考点。使用中国区域增强产品时应核对卫星天线相位中心（APC）及其对应信号定义。对比轨道前，请确认双方使用同一参考点，避免重复施加天线偏移改正。</p>
-  <h2>文件日期与更新</h2>
-  <p>目录中的 YYYY 表示四位年份，DDD 表示从 001 开始的三位年积日。BIN 按 UTC 接收日归档，精密轨道、钟差和偏差文件按 GPST 日归档。跨日匹配时，请先统一时间系统。</p>
-  <p>实时解算与 FTP 更新采用不同周期。FTP 计划每小时用当日累计数据更新同名文件，获取后请核对文件覆盖的时段。扩展名为 .gz 的文件需先解压。</p>
-  <div class="links"><a href="#products">查看 FTP 目录 →</a><a href="#monitor">性能监测 →</a></div>
+<h1>使用说明<small>User Guide</small></h1>
+<h2>BAH-ENH 定位接入</h2>
+<p class="guide-main"><strong>使用配套的 BAH-ENH 轨道和钟差时，按信号直接应用码偏差（CBIAS）和相位偏差（PBIAS）即可，无需再做卫星天线相位中心偏移（PCO）改正。</strong></p>
+<p>BAH-ENH 轨道已参考到卫星天线相位中心（APC）。各频点相对于轨道参考点的 PCO 差异已按中国区域的卫星观测几何计入偏差产品。请保留接收机天线改正、相位缠绕等常规模型。</p>
+<table aria-label="不同定位模式的偏差配置">
+<thead><tr><th scope="col">定位模式</th><th scope="col">伪距观测</th><th scope="col">载波相位观测</th></tr></thead>
+<tbody>
+<tr><th scope="row">PPP 浮点解</th><td data-label="伪距">应用 CBIAS</td><td data-label="相位">PPP 浮点解不使用相位偏差，模糊度按浮点数估计。</td></tr>
+<tr><th scope="row">PPP-AR</th><td data-label="伪距">应用 CBIAS</td><td data-label="相位">应使用相应信号的相位偏差，再进行模糊度固定。</td></tr>
+</tbody></table>
+<h2>如何使用 BIA 文件</h2>
+<p>按卫星、观测码和历元选取有效的单观测值偏差（OSB）。以 GPS L1 为例，<code>C1C</code> 对应伪距，<code>L1C</code> 对应载波相位。两项应分别读取，不能互相代用。</p>
+<p>BAH 的 Bias-SINEX 文件以纳秒（ns）记录偏差。将相位观测值从周换算为米后，按下式从观测值中减去对应的偏差。</p>
+<div class="guide-math" aria-label="偏差改正公式">
+<div>伪距　<i>P</i><sub>改</sub> = <i>P</i> − 0.299792458 × CBIAS</div>
+<div>相位　<i>L</i><sub>改</sub> = <i>λΦ</i> − 0.299792458 × PBIAS</div>
+</div>
+<p class="guide-note"><i>P</i> 为伪距（米），<i>Φ</i> 为相位（周），<i>λ</i> 为波长（米/周）。结果均为米。</p>
+<p><strong>PPP-AR 相位偏差处理</strong>　若缺少相位偏差改正数，请丢弃对应的相位观测值。若相邻历元间的相位偏差变化量超过 0.5 周，或连续 300 秒未收到相位偏差，请重置该卫星相应频点的模糊度。</p>
+<details class="guide-extra">
+<summary>查看 GPS G01 的改正算例</summary>
+<p>2026 年 12 月 30 日 00:00:00 GPST，G01 的 <code>C1C</code> 偏差约为 −3.518642 ns，<code>L1C</code> 偏差约为 +0.199402 ns。按上式，伪距加 1.0549 米，以米表示的相位减 0.0598 米。这里不再叠加卫星 PCO 项。</p>
+</details>
+<p><strong>实时 IGS SSR 接入</strong>　请按解码器输出的单位和符号应用改正数。以上减法和纳秒换算仅用于 BAH 的 BIA 文件。实时流与文件中的同一项偏差只应用一次。</p>
+<h2>卫星 PCO 如何计入偏差</h2>
+<p>增强轨道为每颗卫星选定一个参考 APC。不同频点的相位中心与该点之间存在位移。服务端将这段位移投影到区域内可见网格点指向卫星的视线上，取平均值作为该频点的距离改正量。</p>
+<table aria-label="增强轨道的卫星天线参考点">
+<thead><tr><th scope="col">卫星系统</th><th scope="col">轨道参考点</th><th scope="col">SP3 文件头 REFPOINT</th></tr></thead>
+<tbody>
+<tr><th scope="row">GPS</th><td>L1 / L2 无电离层组合 APC</td><td><code>G:L1_L2_APC_ITRF</code></td></tr>
+<tr><th scope="row">Galileo</th><td>E1 / E5b 无电离层组合 APC</td><td><code>E:E1_E5b_APC_ITRF</code></td></tr>
+<tr><th scope="row">北斗</th><td>B3 单频 APC</td><td><code>C:B3_APC_ITRF</code></td></tr>
+</tbody></table>
+<details class="guide-extra">
+<summary>展开服务端投影公式与符号约定</summary>
+<p>对同一颗卫星、同一历元，先用卫星姿态把各频点的 PCO 向量转到地固坐标系。设 <b>p</b><sub>i</sub> 是频点 <i>i</i> 的 PCO，<b>p</b><sub>ref</sub> 是参考 APC 相对卫星质心的偏移，<b>ū</b> 是可见网格点指向卫星的单位视线向量的算术平均值。</p>
+<div class="guide-math">
+<div>Δ<i>ρ</i><sub>i</sub> = <b>ū</b> · (<b>p</b><sub>i</sub> − <b>p</b><sub>ref</sub>)</div>
+<div>CBIAS<sub>i, APC</sub> = CBIAS<sub>i, 原</sub> + Δ<i>ρ</i><sub>i</sub></div>
+<div>PBIAS<sub>i, APC</sub> = PBIAS<sub>i, 原</sub> + Δ<i>ρ</i><sub>i</sub></div>
+</div>
+<p>这里的偏差和投影量均以米表示，采用 BIA 的偏差定义。服务端将同一频点的投影量分别加到码偏差和相位偏差中，再换算为纳秒写入 BIA。该投影是区域平均值，各用户的实际视线方向会有差异。</p>
+</details>
+<h2>原始产品与文件格式</h2>
+<p><strong>BAH-RAW</strong> 保留各来源的轨道参考点，BIA 仅含原始码偏差，未计入上述区域 PCO 投影。处理 RAW 时请依据对应 SP3 文件头中的 <code>REFPOINT</code> 设置卫星天线模型，勿直接套用增强产品的配置。</p>
+<ul>
+<li>SP3 与 CLK 分别提供卫星轨道和钟差，采样间隔为 5 秒。请使用同一来源、同一批次的轨道、钟差和 BIA 文件。</li>
+<li>BIN 目录中的 B2B 和 HAS 电文采用 PPP1 封装。CNAV1 文件为去重后的 178 字节载荷序列，不能按 PPP1 录包读取。</li>
+<li>NAV 目录包含混合广播星历和 CNAV1 兼容文件。原始二进制电文未提供 CNAV1 的卫星健康状态，因此解码后的 <code>Health=0</code> 为兼容占位值，不能据此判断卫星健康状态，仅供科研和事后处理。</li>
+</ul>
+<div class="links"><a href="#products">查看 FTP 目录与更新时段 →</a><a href="#monitor">性能监测 →</a></div>
 </section>
 </main>
+<dialog id="stream-request" aria-labelledby="request-title" aria-describedby="request-note">
+  <h2 id="request-title">申请接入 BAH-ENH 实时数据流</h2>
+  <p id="request-note">仅在本页生成邮件草稿，不会提交或保存个人信息。请在自己的邮箱中发送申请。</p>
+  <form method="dialog" autocomplete="off">
+    <div id="request-fields">
+      <label for="request-name">姓名</label>
+      <input id="request-name" type="text" maxlength="60" required pattern=".*\S.*" title="请填写姓名" autofocus>
+      <label for="request-email">邮箱</label>
+      <input id="request-email" type="email" maxlength="254" required>
+      <label for="request-org">机构</label>
+      <input id="request-org" type="text" maxlength="150" required pattern=".*\S.*" title="请填写机构">
+    </div>
+    <div id="request-result" hidden>
+      <label for="request-draft">邮件草稿</label>
+      <textarea id="request-draft" rows="10" readonly></textarea>
+      <p>复制草稿，将收件人、主题和正文分别粘贴到邮件中。</p>
+    </div>
+    <div class="actions">
+      <button type="button" id="request-close">关闭</button>
+      <button type="button" id="request-back" hidden>返回修改</button>
+      <button type="submit" class="primary" id="request-create">生成邮件草稿</button>
+      <button type="button" class="primary" id="request-select" hidden>全选草稿</button>
+    </div>
+  </form>
+</dialog>
+<script>
+(() => {
+  const field = name => document.getElementById('request-' + name);
+  const dialog = document.getElementById('stream-request');
+  const form = dialog.querySelector('form');
+  const draft = field('draft');
+  function preview(show) {
+    field('fields').hidden = field('create').hidden = show;
+    field('result').hidden = field('back').hidden = field('select').hidden = !show;
+    if (!show) draft.value = '';
+  }
+  function clear() {
+    form.reset();
+    preview(false);
+  }
+  function selectDraft() {
+    draft.focus();
+    draft.select();
+  }
+  for (const button of document.querySelectorAll('.request-link')) {
+    button.addEventListener('click', () => {
+      clear();
+      dialog.showModal();
+    });
+  }
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const values = ['name','email','org'].map(name => field(name).value.trim());
+    if (!form.reportValidity() || values.some(v => !v)) return;
+    const [name, email, org] = values;
+    draft.value = [
+      '收件人：rts_request@163.com',
+      '主题：申请接入 BAH-ENH 实时数据流',
+      '',
+      '您好！',
+      '',
+      '我希望申请接入 BAH-ENH 实时增强产品（IGS SSR）数据流。',
+      '姓名：' + name,
+      '邮箱：' + email,
+      '机构：' + org,
+      '',
+      '请将接入点和使用说明发送至上述邮箱。谢谢！'
+    ].join('\n');
+    preview(true);
+    selectDraft();
+  });
+  field('select').addEventListener('click', selectDraft);
+  field('back').addEventListener('click', () => {
+    preview(false);
+    field('name').focus();
+  });
+  field('close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('close', clear);
+  window.addEventListener('hashchange', () => { if (dialog.open) dialog.close(); });
+  window.addEventListener('pagehide', () => { if (dialog.open) dialog.close(); clear(); });
+})();
+</script>
 </div><footer><b>BAH 产品服务</b><a href="#help">使用说明</a></footer>
 <script>
 const sites='RO01 RO02 RO03 RO04 RO05 RO06 RO07 RO08 RO09 RO10 RO11 RO12 RO13 RO14 RO15 RO16 RO17 RO18 RO19 RO20 RO21 RO22 RO23 RO24 RO25 RO26 RO27 RO28 RO29'.split(' ');
@@ -818,7 +984,7 @@ document.addEventListener('visibilitychange',()=>{
 const pages = [...document.querySelectorAll('main > section')];
 const links = document.querySelectorAll('nav a');
 function showPage() {
-  const active = pages.find(page => '#' + page.id === location.hash) || monitor;
+  const active = pages.find(page => '#' + page.id === location.hash) || document.getElementById('home');
   for (const page of pages) page.hidden = page !== active;
   for (const link of links) {
     if (link.hash === '#' + active.id) {
