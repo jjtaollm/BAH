@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="bah-mode" content="live">
+<meta name="snapshot-day" content="2026-12-30">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BAH 产品服务 · 卫星增强产品服务</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;color:#203448;font:15px/1.7 Arial,"Microsoft YaHei",sans-serif}
+main,header,nav div,footer{width:min(1080px,92%);margin:0 auto}
+header,.heading,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:13px 0;justify-content:flex-start;color:#123c5d}
+header strong{font-size:24px;letter-spacing:-.8px}
+header span{font-size:16px;border-left:1px solid #c5cfd9;padding-left:17px;margin-left:5px}
+a{color:#135e91;text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+nav{background:#153e60}
+nav div{display:flex;gap:clamp(16px,4vw,54px)}
+nav a{color:white;padding:11px 0 8px;border-bottom:3px solid transparent}
+nav a:hover,nav a[aria-current]{border-color:#93ceea;text-decoration:none}
+main{flex:1;padding:28px 0 40px}
+section{scroll-margin-top:220px}
+section+section{margin-top:30px}
+section[hidden]+section{margin-top:0}
+h1,h2,h3{margin:0;color:#153e60;line-height:1.45}
+h1{font-size:26px}h2{font-size:19px}
+h3{font-size:17px}
+.heading,h2{margin-top:26px}
+.heading h2{margin:0}
+.heading a,footer{font-size:14px}
+p{margin:8px 0 0;color:#41586d}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:14px;border-top:2px solid #345a77;margin-top:14px}
+td,th{padding:11px 16px;border-bottom:1px solid #d9e2e9}
+thead th{background:#eff4f8;font-weight:500;color:#395369}
+tbody th{color:#163e5c;white-space:nowrap}
+
+.plots{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px}
+figure{margin:0;border:1px solid #d7e0e6}
+figcaption{padding:11px 16px;border-bottom:1px solid #e3eaf0;font-weight:bold}
+.empty{display:grid;place-items:center;min-height:170px;font-size:14px;color:#63778a;background:#fbfcfd}
+article{padding:19px 0;border-bottom:1px solid #d9e2e9}
+article:first-of-type{margin-top:20px;border-top:2px solid #345a77}
+article p{margin-top:4px}
+.links{display:flex;gap:24px;flex-wrap:wrap;margin-top:24px}
+footer{border-top:1px solid #d5dfe7;padding:18px 0 28px;color:#52677b}
+@media(max-width:750px){
+  .plots{grid-template-columns:1fr}
+  header{padding:14px 0;gap:8px}
+  header strong{font-size:22px}
+  header span{font-size:15px;padding-left:10px}
+  nav div{justify-content:space-between;gap:0}
+  nav a{font-size:14px}
+  h1,h2{font-size:19px}
+  main{padding:20px 0 28px}
+  table,tbody{display:block}
+  thead{display:none}
+  tr{display:grid;gap:3px;border-bottom:1px solid #d9e2e9;padding:11px 0}
+  td,th{border:0;padding:0}
+  td{color:#435d71;overflow-wrap:anywhere}
+  td:last-child{text-align:left}
+  td[data-label]::before{content:attr(data-label) "　";color:#576e82}
+  .empty{min-height:140px}
+}
+@media(max-width:430px){
+  header span{display:none}
+  nav a{font-size:13px}
+  footer{font-size:13px}
+}
+.status{margin-left:auto;display:flex;align-items:center;gap:8px;color:#576a79;font-size:14px}
+.status:before{content:"";width:7px;height:7px;border-radius:50%;background:#b78332}
+.intro{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.intro svg{width:210px;flex-shrink:0}
+.intro h1{font-size:30px;letter-spacing:-.4px}
+.intro p{line-height:1.85;max-width:710px}
+.compare{table-layout:fixed;border-top:none}
+.compare th,.compare td{padding:12px 18px}
+.compare th:first-child{width:19%}
+.compare thead th{font-weight:600;border-top:3px solid #315a7c;color:#173f60;font-size:16px}
+.compare thead th:first-child{font-size:14px;color:#425871}
+.compare thead th:last-child{color:#156762;border-top-color:#22807b;background:#edf7f5}
+.compare b{margin-right:10px;font-size:19px;letter-spacing:.5px}
+.compare tr>*+*{border-left:1px solid #d9e2e9}
+.compare .bias{background:#f6f9fb;font-weight:600}
+.bias td:last-child{color:#106661;background:#f0f8f7}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:4px}
+.notes p{font-size:14px}
+
+
+
+code{font:14px/1.6 Consolas,monospace;color:#17476b;overflow-wrap:anywhere}
+@media(max-width:750px){
+  .intro svg{display:none}
+  .intro h1{font-size:23px}
+  .compare{display:table;font-size:13px}
+  .compare thead{display:table-header-group}
+  .compare tbody{display:table-row-group}
+  .compare tr{display:table-row}
+  .compare th,.compare td{padding:9px 6px;white-space:normal;border-bottom:1px solid #d9e2e9}
+  .compare th:first-child{width:21%}
+  .compare thead th,.compare thead th:first-child{font-size:13px}
+  .compare b{display:block;font-size:16px}
+  .notes{grid-template-columns:1fr;gap:0}
+  .notes h2{margin-top:18px}
+  .status{font-size:12px;gap:5px}
+
+  code{font-size:13px}
+}
+@media(max-width:560px){header span{display:none}}
+@media(max-width:360px){header strong{font-size:18px}header svg{width:31px}}
+
+html{background:#eff1f3}
+body{max-width:1040px;margin:auto;background:white;border-left:1px solid #dae0e5;border-right:1px solid #dae0e5;font:16px/1.9 "Times New Roman",SimSun,serif;color:#272b30}
+header{position:relative;display:block;width:100%;overflow:hidden;background:#153962;color:white;border-bottom:3px solid #bb9958;padding:28px 36px 22px}
+header .cn{font: bold 31px/1.5 SimSun,serif;letter-spacing:3px}
+header .en{font:17px/1.7 "Times New Roman",serif;letter-spacing:1px;color:#dae5f3}
+header svg{position:absolute;right:0;top:0}
+.layout{display:grid;grid-template-columns:184px 1fr;gap:37px;padding:30px 36px;flex:1}
+nav{background:white;font:15px/1.6 SimSun,serif}
+nav h3{background:#24486e;color:white;padding:8px 15px;font-size:16px;letter-spacing:2px}
+nav div{display:block;width:auto}
+nav a{display:block;color:#223e5a;border:0;border-bottom:1px solid #d7dfe6;padding:9px 14px;background:#f5f7f9}
+nav a:before{content:"›";margin-right:11px;color:#6985a2}
+nav a:hover,nav a[aria-current]{background:#e2eaf2;color:#12355d;font-weight:bold;border-color:#c4d0db}
+main{width:100%;min-width:0;padding:0}
+main h1,main h2{font:bold 20px/1.6 SimSun,serif;color:#163e67;border-bottom:1px solid #91a7bb;padding-bottom:5px;margin:0 0 13px}
+main h2{margin-top:24px;font-size:18px}
+main small{font:italic 16px Georgia,serif;color:#627994;margin-left:12px}
+main p{color:#272b30;margin:8px 0;text-align:justify}
+#home p{text-indent:2em}
+main a,footer a{color:#164d84;text-decoration:underline;text-underline-offset:3px}
+ul{margin:0;padding-left:22px}li{padding:3px 0}li::marker{color:#24486e}
+footer{width:93%;font:14px Georgia,SimSun,serif;padding:18px 0 23px;border-top:1px solid #94a8ba}
+table{font-family:Arial,SimSun,sans-serif}td,th{padding:9px 10px}
+code{overflow-wrap:anywhere}
+@media(max-width:850px){.layout{display:block;padding:16px 5%}nav{margin-bottom:22px}nav h3,header svg{display:none}nav div{display:flex;flex-wrap:wrap;gap:0;background:#f5f7f9}nav a{padding:7px 10px;font-size:14px}nav a:before{display:none}header{padding:18px 5%}header .cn{font-size:clamp(18px,5.5vw,27px);letter-spacing:1px}header .en{font-size:14px;letter-spacing:0}main small{font-size:14px}td,th{padding:1px}footer{flex-wrap:wrap}}
+
+.ftp-line{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;border-bottom:1px solid #dbe2ea;padding:9px 0}
+.ftp-line b{width:202px;font-weight:normal}
+.ftp-line code{font-size:15px;user-select:all}
+.ftp-line button{margin-left:auto;border:0;background:none;color:#164d84;font:14px SimSun,serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 0}
+.dirs{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px}
+.dirs pre{color:#243e5c;font:14px/1.65 Consolas,monospace;margin:0}
+@media(max-width:650px){.dirs{grid-template-columns:1fr}.ftp-line b{width:100%}.ftp-line code{font-size:13px}.ftp-line{gap:3px 6px}.dirs pre{font-size:13px}}
+header .cn{font-family:Georgia,"Times New Roman",serif;letter-spacing:.2px}
+
+
+
+
+@media(max-width:550px){header .cn{font-size:clamp(17px,5.8vw,26px)}header .en{font-size:13px;line-height:1.4;margin-top:5px}footer{gap:8px}}
+#products td,#products thead th{text-align:left}
+/* Keep the original editorial layout. The monitor uses a wider chart column. */
+[hidden]{display:none!important}
+body.monitoring{width:100%;max-width:1340px}
+.monitoring header{padding:17px 30px 14px}
+.monitoring .layout{grid-template-columns:216px minmax(0,1fr);gap:28px;padding:22px 30px 30px}
+.monitoring nav a[aria-current]{box-shadow:inset 3px 0 #366792}
+.monitoring nav a{padding:8px 14px}
+#stations{margin-top:22px}
+#stations h3{display:flex;justify-content:space-between;align-items:center;letter-spacing:1px}
+#stations h3 span{font:normal 15px Georgia,serif;letter-spacing:0;color:#e5eef7}
+#station-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#d6e0ea;border:1px solid #d6e0ea;border-top:0}
+#stations button,#monitor button,#viewer button{cursor:pointer;color:#204972;background:white;border:0;border-radius:0;font:inherit}
+#stations button{padding:0;height:37px;font:13px Arial,sans-serif;font-variant-numeric:tabular-nums}
+#stations button:hover{background:#eef4fa}
+#stations button[aria-pressed=true]{background:#27547e;color:#fff;font-weight:bold}
+#stations button:focus-visible,#monitor :focus-visible,#viewer :focus-visible{outline:2px solid #b88328;outline-offset:-2px}
+#monitor{font:14px/1.6 "Times New Roman",SimSun,serif;color:#234664}
+#monitor h1{display:flex;align-items:center;flex-wrap:wrap;gap:6px 15px;font-size:22px;padding:0 0 8px;margin:0;border-bottom:2px solid #315a7c}
+#site-title{border-left:1px solid #b3c3d2;padding-left:15px;letter-spacing:1px;font:bold 22px/1 Georgia,"Times New Roman",serif}
+#monitor h1 small{margin-left:auto;font:normal 15px Georgia,"Times New Roman",serif;color:#4e6982;letter-spacing:.3px}
+#station-select{display:none}
+.monitor-bar,.date-group,#modes,.plot-head,.plot-links,.viewer-tools,.viewer-head{display:flex;align-items:center}
+.monitor-bar{padding:12px 0;justify-content:space-between;gap:10px 16px;flex-wrap:wrap}
+#modes{border:1px solid #b0c4d6}
+#modes button{height:33px;font-weight:bold;padding:0 17px}
+#modes button+button{border-left:1px solid #b0c4d6}
+#modes button[aria-pressed=true],#monitor #latest[aria-pressed=true]{background:#244d75;color:white}
+#monitor button:hover:not([disabled]):not([aria-pressed=true]),#viewer button:hover{background:#e9f1f8}
+#monitor button:disabled,#viewer button:disabled{cursor:default;color:#94a6b5}
+.date-group{gap:8px;white-space:nowrap}
+.date-picker{display:flex;border:1px solid #b9c8d5}
+#monitor .date-picker button{width:29px;line-height:1}
+#monitor-date{width:140px;min-width:0;border:1px solid #d0dce7;border-width:0 1px;border-radius:0;padding:0 7px;font:14px/1.3 Arial,sans-serif;color:#203e5c;background:#fff;min-height:33px;cursor:pointer}
+#monitor-date::-webkit-calendar-picker-indicator{opacity:.7;cursor:pointer}
+#monitor #refresh,#monitor #latest{height:35px;display:flex;align-items:center;justify-content:center;gap:5px;border:1px solid #b9c8d5;padding:0 12px}
+#doy,.date-group label{color:#496584}
+#doy{min-width:72px}
+#monitor svg,#viewer svg{width:16px;height:16px;vertical-align:middle;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+#monitor .date-picker svg{width:15px;height:15px}
+#panels{display:grid;gap:14px}
+#panels.both{grid-template-columns:repeat(2,minmax(0,1fr))}
+#panels figure{min-width:0;border:1px solid #c5d3df}
+.plot-head{padding:6px 13px;justify-content:space-between;gap:3px 10px;flex-wrap:wrap;color:#385876;background:#f4f7fa;border-bottom:1px solid #d5dfe9;font-weight:normal;font-size:14px}
+.plot-head strong{color:#203e60}
+.plot-links{margin-left:auto;gap:14px}
+.plot-links a,#monitor .plot-links button{padding:2px 0;display:flex;align-items:center;gap:5px;color:#174f83;font:14px/1.55 SimSun,serif;background:transparent;text-decoration:none}
+#monitor .plot-links :is(button,a):hover{text-decoration:underline;text-underline-offset:3px;background:transparent}
+.source{color:#4a627a;font-size:13px}
+.source.fallback,.source.failed{color:#8c501f}
+.source.fallback{background:#fff6e6;padding:1px 5px}
+#monitor .image-open{display:block;width:100%;padding:0;cursor:zoom-in;background:white}
+.plot-photo{display:block;width:100%;height:auto}
+.waiting{display:grid;place-items:center;min-height:190px;color:#526c82;background:#fbfcfd;text-align:center;padding:20px}
+#monitor .reading-note{margin:14px 0 0;border-top:1px solid #c6d3df;padding-top:9px;font-size:14px;color:#465d72;line-height:1.85}
+.reading-note b{color:#24486e}
+#viewer{width:96vw;height:94vh;height:94dvh;max-width:1900px;max-height:96vh;padding:0;border:1px solid #b9cad9;background:white;color:#173b5f}
+#viewer[open]{display:flex;flex-direction:column}
+#viewer::backdrop{background:rgba(10,27,46,.75)}
+.viewer-head{justify-content:space-between;flex-wrap:wrap;gap:6px;padding:8px 15px;background:#eef3f7;border-bottom:1px solid #c7d4de;font-size:15px}
+.viewer-tools{gap:7px}
+#viewer button{padding:4px 10px;border:1px solid #b9cad9;font:14px/1.5 SimSun,serif}
+#viewer #close-viewer{color:white;background:#24486e}
+#viewer-scroll{flex:1;min-height:0;overflow:auto;background:white;overscroll-behavior:contain}
+#viewer-image{display:block;margin:0 auto}
+body:has(#viewer[open]){overflow:hidden}
+@media(max-width:1200px){
+ .monitoring .layout{grid-template-columns:177px minmax(0,1fr);gap:21px;padding:20px}
+ #station-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #modes button{padding:0 12px}
+ .date-group{gap:6px}
+ #monitor #latest,#monitor #refresh{padding:0 9px}
+ #panels.both{grid-template-columns:1fr}
+}
+@media(max-width:1050px){
+ .monitor-bar{justify-content:flex-start}
+}
+@media(max-width:850px){
+ .monitoring header{padding:13px 4%}
+ .monitoring header svg{display:block;opacity:.75;width:225px;height:104px;right:-25px}
+ .monitoring .layout{display:block;padding:12px 4% 20px}
+ .monitoring nav{margin-bottom:12px}
+ .monitoring nav div{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+ .monitoring nav a{text-align:center;padding:7px 0}
+ .monitoring nav a[aria-current]{box-shadow:inset 0 -2px #366792}
+ #stations,#site-title{display:none}
+ #station-select{display:block;border:1px solid #aec3d5;color:#173f63;font:600 16px/1.4 Arial,sans-serif;padding:5px 9px;background:#fff;border-radius:0}
+ #monitor h1{font-size:20px;padding-bottom:7px}
+ #monitor h1 small{font-size:14px}
+ #modes button{min-height:35px}
+ .plot-head{padding:5px 8px}
+ #panels{gap:12px}
+ .monitor-bar{padding:9px 0}
+ .viewer-head{padding:7px 10px}
+}
+@media(max-width:620px){
+ .monitoring header svg{width:172px;opacity:.52;right:-26px;top:-5px}
+ .monitoring nav div{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .monitoring nav a{font-size:14px}
+ #monitor h1{font-size:19px;gap:6px 10px}
+ #monitor h1 small{font-size:13px}
+ #modes{width:100%;display:grid;grid-template-columns:1fr 1.55fr 1fr}
+ #modes button{padding:0 3px;white-space:nowrap}
+ .date-group{width:100%;display:grid;grid-template-columns:auto 1fr auto auto;gap:6px}
+ #monitor-date{flex:1;width:5em;font-size:14px;padding:0 4px}
+ #monitor .date-picker button{width:25px}
+ #monitor #latest,#monitor #refresh{padding:0 7px}
+ #refresh .refresh-text{display:none}
+ #doy{font-size:13px;min-width:0;text-align:center}
+ .date-group label{display:none}
+ .plot-head{font-size:13px}
+ .plot-links{gap:10px}
+ .plot-links a,#monitor .plot-links button{font-size:13px}
+ .plot-links svg{display:none}
+ #monitor .reading-note{font-size:13px}
+ .viewer-head{font-size:14px}
+ .viewer-tools{width:100%;justify-content:flex-end}
+}
+@media(max-width:370px){
+ .date-group{gap:4px}
+ #doy{font-size:12px}
+ #monitor h1 small{display:none}
+}
+/* Station network */
+#net,.net-plots-title {font:14px/1.5 "Microsoft YaHei",sans-serif}
+#net {margin:0 0 17px;border-bottom:1px solid #c2d1de}
+.net-top,.net-plots-title,.net-legend,.net-legend label,.net-legend span{display:flex;align-items:center}
+.net-top,.net-plots-title{gap:14px}
+.net-top{padding:13px 0 11px}
+.net-top h2,.net-plots-title h2{font:bold 17px/1.5 "Microsoft YaHei",sans-serif;letter-spacing:.04em;border:0;margin:0;padding:0}
+.net-stats{color:#536c81;font-size:13px;font-variant-numeric:tabular-nums}
+.net-stats span{padding:0 4px;color:#b2c3d1}
+#monitor #net-fold{margin-left:auto;font-size:13px;padding:4px 6px;color:#285982}
+#net-fold:after{content:"";display:inline-block;border:solid currentColor;border-width:0 1.5px 1.5px 0;width:6px;height:6px;transform:rotate(225deg);margin:0 1px 0 9px;vertical-align:-1px}
+#net-fold[aria-expanded=false]:after{transform:rotate(45deg);vertical-align:3px}
+#net-map{position:relative;width:100%;height:clamp(325px,35vw,445px);border:1px solid #c3d4e1;background:#f8fbfd}
+#monitor #net-svg{display:block;width:100%;height:100%;stroke:none;fill:#385674;font:12px Arial,sans-serif;overflow:visible}
+#net-svg .axis{fill:#53738b;font:12px Arial,sans-serif}
+#net-svg .pin{cursor:pointer;outline:none}
+#net-svg .pin text{fill:#17486d;stroke:#f8fbfd;stroke-width:4px;paint-order:stroke;letter-spacing:.3px;font-weight:700}
+#net-svg .pin .core{fill:#126ba1;stroke:#fff;stroke-width:1.6px}
+#net-svg .ring,#net-svg .tag-bg{opacity:0}
+#net-svg .pin:is(:focus-visible,:hover) .core{fill:#193f63}
+#net-svg .pin:is(:hover,:focus-visible,[aria-pressed=true]) .ring{opacity:1}
+#net-svg .pin[aria-pressed=true] .core{fill:#008475}
+#net-svg .pin[aria-pressed=true] text{fill:white;stroke:none}
+#net-svg .pin[aria-pressed=true] .tag-bg{opacity:1}
+#net-svg .pin:focus-visible .tag-bg{stroke:#b28236;stroke-width:2px;opacity:1}
+#net-svg .pin:focus-visible text{fill:#fff;stroke:none}
+#net-tip{position:absolute;z-index:2;pointer-events:none;color:white;background:#163b5c;font:13px/1.5 "Microsoft YaHei",sans-serif;padding:6px 11px;border-radius:3px;white-space:nowrap;box-shadow:0 2px 8px #18345024}
+.net-legend{flex-wrap:wrap;justify-content:center;gap:6px 29px;padding:12px 0 5px;color:#2a4b66;font-size:13px}
+.net-legend label,.net-legend span{gap:7px;min-height:25px}
+.net-legend label{cursor:pointer}
+.mark{display:inline-block;height:10px;width:10px;border-radius:50%;flex-shrink:0}
+.mark.chosen{background:#008475;box-shadow:0 0 0 2px #fff,0 0 0 3px #008475;margin-left:3px}
+.mark.sample{background:#126ba1}
+.net-note{font-size:12px;color:#60778a;text-align:center;margin:2px 0 12px}
+.net-plots-title #site-title{font:700 18px/1.2 Arial,sans-serif;color:#007a6e}
+#stations button[aria-pressed=true]{background:#007c71}
+@media(max-width:850px){
+ #net-map{height:clamp(310px,54vw,400px)}
+ .net-plots-title h2,.net-top h2{font-size:16px}
+ .net-top{gap:8px}
+ .net-stats{font-size:12px}
+ .net-stats span{padding:0}
+ .net-legend{gap:4px 14px}
+ .net-note{text-align:left}
+}
+@media(max-width:580px){
+ .net-legend{display:grid;grid-template-columns:auto auto;justify-content:space-evenly;gap:3px 12px;padding:9px 0}
+ .net-top{flex-wrap:wrap;gap:3px 8px;padding:9px 0}
+ .net-stats{order:3;width:100%}
+ #monitor #net-fold{padding-right:3px}
+ #net-svg .axis{font-size:10px}
+ #net{margin-bottom:12px}
+ #net-map{height:314px}
+ .net-note{font-size:12px}
+}
+#net-svg .pin :is(line,text,.tag-bg){pointer-events:none}
+#net-svg.compact .pin:not([aria-pressed=true],:focus-visible,:hover) :is(line,text,.tag-bg),
+#net-svg .pin.crowded:not([aria-pressed=true],:focus-visible,:hover) :is(line,text,.tag-bg){display:none}
+#station-grid {grid-template-columns:repeat(4,minmax(0,1fr))}
+#stations button {font-size:12px}
+.net-plots-title {flex-wrap:wrap;gap:8px 12px}
+#find-station {display:flex;align-items:center;margin-left:auto;gap:6px}
+#station-search {font:14px/1.5 Arial,sans-serif;color:#21496a;border:1px solid #aec3d5;padding:4px 7px;width:180px;background:#fff}
+#monitor #find-station button {background:#244d75;color:#fff;padding:5px 12px}
+#match-status {min-width:44px;font-size:13px;color:#516e84}
+@media(max-width:580px){
+  #find-station {width:100%}
+  #station-search {flex:1;min-width:0;font-size:16px}
+  #station-select {margin-left:auto}
+}
+
+</style></head><body class="monitoring">
+<header>
+<div class="cn">BAH 产品服务</div>
+<div class="en">PPP-B2b and Galileo HAS Products</div>
+<svg width="350" height="136" viewBox="0 0 350 136" aria-hidden="true" fill="none" stroke="#92b5d9" stroke-width=".8">
+<g transform="translate(201 116) rotate(20)" opacity=".55"><circle r="101"/>
+<ellipse rx="25" ry="101"/><ellipse rx="51" ry="101"/><ellipse rx="77" ry="101"/>
+<ellipse cy="-92" rx="41.677331968349414" ry="10"/><ellipse cy="-72" rx="70.83078426785913" ry="10"/><ellipse cy="-45" rx="90.42123644365851" ry="10"/><ellipse cy="-14" rx="100.024996875781" ry="10"/><ellipse cy="18" rx="99.38309715439543" ry="10"/><ellipse cy="47" rx="89.39798655450804" ry="10"/></g>
+<path d="M12 128Q130 4 347 19M87 0Q285 41 330 137M40 133Q130 125 312 0" stroke="#b6cce2"/>
+<g fill="#e5c27f" stroke="none"><circle cx="75" cy="76" r="3"/><circle cx="283" cy="81" r="3"/><circle cx="257" cy="36" r="3"/></g></svg></header>
+<div class="layout"><nav aria-label="主导航"><h3>栏目导航</h3><div>
+<a href="#home">首页</a><a href="#catalog">产品介绍</a><a href="#products">数据下载</a><a href="#monitor">性能监测</a><a href="#help">使用说明</a><a href="#updates">维护记录</a>
+</div><div id="stations"><h3>监测站 <span>29 站</span></h3>
+<div id="station-grid" role="group" aria-label="选择监测站"></div></div></nav>
+<main>
+<section id="home" hidden>
+<h1>产品概况<small>Overview</small></h1>
+<p>BAH（B2b and HAS）产品系列包括北斗三号 PPP-B2b、Galileo HAS 原始产品和面向中国区域的精密定位增强产品。</p>
+<p><a href="#catalog">BAH-RAW 原始产品</a>包括原始电文、混合广播星历和解码后的轨道、钟差及码偏差。PPP-B2b 与 Galileo HAS 的解码产品按来源分别存放，便于独立评估两种服务。</p>
+<p><a href="#catalog">BAH-ENH 中国区域增强产品</a>利用中国区域观测数据解算，提供轨道、钟差、修正后的码偏差和估计的相位偏差，可用于区域 PPP-AR。</p>
+<h2>文件更新与下载<small>Data Access</small></h2>
+<p>BAH 实时产品（RTS）按日归档。FTP 开放后，计划每小时更新一次当日累计数据。原始电文按 UTC 接收日期归档，轨道、钟差和偏差文件按 GPS 时间（GPST）归档。</p>
+<p>可在<a href="#products">数据下载</a>页查看 FTP 目录结构。各类文件的格式、时间系统和轨道参考点见<a href="#help">使用说明</a>。</p>
+<h2>服务状态<small>Service Status</small></h2>
+<ul><li>FTP 下载尚未开放，可先查阅 FTP 目录结构。</li><li>BAH-ENH 每 5 秒解算一次，实时播发处于内部测试阶段。</li><li><a href="#monitor">性能监测</a>展示 29 个监测站的连续解和 30 分钟重启定位结果。产品调整及发布进展见<a href="#updates">维护记录</a>。</li></ul>
+</section>
+<section id="updates" hidden><h1>维护记录<small>Product Updates</small></h1>
+<h2>2026 年 12 月 29 日</h2>
+<ul><li>完成日文件累计更新和 FTP 传输测试，验证了传输中断后重新上传的流程。正式下载服务尚未开放。</li><li>统一原始与增强产品的 SP3、CLK 文件头中的产品来源标识。轨道参考点请查阅 SP3 文件头的 REFPOINT 字段。</li></ul>
+<p><a href="#products">查看 FTP 目录</a>　<a href="#help">查看文件格式说明</a></p></section>
+<section id="catalog" hidden>
+  <h1>产品介绍</h1><table class="compare" aria-label="原始产品与中国区域增强产品对照">
+    <thead><tr><th>对比项</th><th><b>BAH-RAW</b>原始产品</th><th><b>BAH-ENH</b>中国区域增强产品</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">处理方式</th><td>独立解码，保留原始参考点</td><td>利用中国区域观测数据解算</td></tr>
+      <tr><th scope="row">轨道与钟差</th><td>SP3、CLK</td><td>SP3、CLK</td></tr>
+      <tr class="bias"><th scope="row">偏差 BIA</th><td>仅码偏差</td><td>修正后的码偏差与估计的相位偏差</td></tr>
+      <tr><th scope="row">配套文件</th><td>原始电文 BIN、混合广播星历 NAV</td><td>原始电文和广播星历归入 RAW 目录</td></tr>
+      <tr><th scope="row">适用场景</th><td>电文回放、解码验证与原始产品评估</td><td>区域 PPP 与模糊度固定（PPP-AR）</td></tr>
+    </tbody>
+  </table>
+  
+  <p>两类产品使用相同的改正数来源，GPS 和 BDS 采用北斗 PPP-B2b，Galileo 采用 Galileo HAS。</p>
+  <article>
+    <h3>BAH-RAW　原始产品</h3>
+    <p>分别解码 PPP-B2b 和 Galileo HAS 电文，保留各来源的原始参考点。轨道文件采用 SP3 格式，钟差文件采用 CLK 格式，BIA 文件仅含码偏差。</p>
+    <p>原始数据按 B2B、HAS 和 CNAV1 分为三种 BIN 文件，均采用 PPP1 封装。RAW 目录还包括混合广播星历 NAV，可用于电文回放和解码验证。</p>
+  </article>
+  <article>
+    <h3>BAH-ENH　中国区域增强产品</h3>
+    <p>中国区域增强产品利用区域观测数据，每 5 秒解算一次。实时播发目前处于内部测试阶段，尚未对外开放。</p>
+    <p>增强产品包括轨道（SP3）、钟差（CLK）和偏差（BIA）文件。BIA 文件提供修正后的码偏差和估计的相位偏差，可用于区域 PPP-AR。</p>
+  </article>
+  <div class="links"><a href="#products">查看 FTP 目录 →</a><a href="#help">文件格式与参考点 →</a></div>
+</section>
+<section id="products" hidden>
+<h1>数据下载<small>Data Download</small></h1>
+<p>FTP 下载尚未开放。BAH-RAW 和 BAH-ENH 分别对应 RAW 和 APC 目录。</p>
+<h2>目录结构<small>Directory Structure</small></h2>
+<table aria-label="FTP 目录及内容">
+<thead><tr><th>FTP 目录</th><th>目录内容</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>/RAW/YYYY/DDD/</code></th><td>PPP-B2b 和 Galileo HAS 分别解码得到的轨道、钟差和码偏差</td></tr>
+<tr><th scope="row"><code>/RAW/YYYY/DDD/BIN/</code></th><td>PPP-B2b、HAS 和 CNAV1 原始电文</td></tr>
+<tr><th scope="row"><code>/RAW/YYYY/DDD/NAV/</code></th><td>混合广播星历</td></tr>
+<tr><th scope="row"><code>/APC/YYYY/DDD/</code></th><td>中国区域增强轨道、钟差、修正后的码偏差和估计的相位偏差</td></tr>
+</tbody></table>
+<h2>下载说明<small>Notes</small></h2>
+<ul><li>YYYY 为四位年份，DDD 为三位年积日，从 001 开始。</li>
+<li>原始电文按 UTC 接收日归档，轨道、钟差和偏差产品按 GPS 时间（GPST）归档。</li>
+<li>实时产品（RTS）按日归档。FTP 开放后，计划每小时更新一次当日累计数据。</li></ul>
+</section>
+<section id="monitor" aria-labelledby="monitor-heading">
+<h1 id="monitor-heading">定位性能监测 <small>BAH-ENH</small></h1>
+<section id="net" aria-label="站网分布">
+  <div class="net-top">
+    <h2>站网分布</h2>
+    <span class="net-stats">29 个监测站</span>
+    <button type="button" id="net-fold" aria-expanded="true" aria-controls="net-body">收起站网</button>
+  </div>
+  <div id="net-body">
+    <div id="net-map">
+      <svg id="net-svg" role="group" aria-label="站网经纬度示意图，选择蓝色圆点切换测站"></svg>
+      <div id="net-tip" role="tooltip" hidden></div>
+    </div>
+    <div class="net-legend">
+      <span><i class="mark chosen"></i>当前站</span>
+      <span><i class="mark sample"></i>监测站</span>
+    </div>
+    <div class="net-note">选择监测站查看定位序列。图中经纬度按 0.5° 取整。</div>
+  </div>
+</section>
+<div class="net-plots-title">
+  <h2>定位序列</h2>
+  <span id="site-title">RO01</span>
+  <select id="station-select" aria-label="选择监测站"></select>
+  <form role="search" id="find-station">
+    <input type="search" id="station-search" aria-label="搜索监测站编号" placeholder="搜索编号 RO01–RO29" autocomplete="off" maxlength="8" spellcheck="false">
+    <button type="submit">查找</button>
+    <span id="match-status" aria-live="polite"></span>
+  </form>
+</div>
+<div class="monitor-bar">
+  <div id="modes" role="group" aria-label="定位模式">
+    <button data-mode="cont" aria-pressed="true">连续解</button>
+    <button data-mode="reset" aria-pressed="false">30 分钟重启</button>
+    <button data-mode="both" aria-pressed="false">双图对比</button>
+  </div>
+  <div class="date-group">
+    <button id="latest" aria-pressed="true">最新</button>
+    <label for="monitor-date">GPST</label>
+    <div class="date-picker">
+      <button id="prev-day" aria-label="前一天" title="前一天"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10 12.5 16"/></svg></button>
+      <input type="date" id="monitor-date" min="2026-12-30" aria-label="选择监测日期（GPST）" required>
+      <button id="next-day" aria-label="后一天" title="后一天"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6"/></svg></button>
+    </div>
+    <span id="doy"></span>
+    <button id="refresh" title="刷新监测图" aria-label="刷新监测图"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 8A6.8 6.8 0 1 0 16 13M16.5 3v5h-5"/></svg><span class="refresh-text">刷新</span></button>
+  </div>
+</div>
+<div id="panels"></div>
+<template id="plot-template">
+  <figure>
+    <figcaption class="plot-head">
+      <strong class="plot-title"></strong>
+      <span class="source" role="status" aria-live="polite">正在读取监测图…</span>
+      <span class="plot-links" hidden>
+        <button class="zoom"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6.2"/><path d="m13 13 5 5M5.5 8.5h6M8.5 5.5v6"/></svg>放大</button>
+        <a class="download" rel="noreferrer noopener" target="_blank" referrerpolicy="no-referrer"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>打开原图</a>
+      </span>
+    </figcaption>
+    <div class="waiting">正在读取监测图…</div>
+    <button class="image-open" hidden></button>
+  </figure>
+</template>
+<p class="reading-note"><b>读图说明</b>　蓝线为 PPP 浮点解，红线为 PPP-AR。顶部色带按解算器状态 05 标记固定解。水平与高程的收敛门限分别为 10 cm 和 20 cm。日期及图内时间均采用 GPST（UTC + 18 秒），实际观测时段以图中标注为准。</p>
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <div class="viewer-head">
+    <b id="viewer-title"></b>
+    <div class="viewer-tools">
+      <button id="scale-down" aria-label="缩小">−</button>
+      <button id="scale-up" aria-label="放大">＋</button>
+      <button id="scale-fit">适应窗口</button>
+      <button id="close-viewer">关闭</button>
+    </div>
+  </div>
+  <div id="viewer-scroll"><img id="viewer-image" referrerpolicy="no-referrer" alt=""></div>
+</dialog>
+</section>
+<section id="help" hidden>
+  <h1>使用说明</h1>
+  <h2>产品类型</h2>
+<p>BAH-RAW 和 BAH-ENH 均采用实时产品标识 RTS。BAH-RAW 按 PPP-B2b 和 Galileo HAS 分别提供解码产品，BAH-ENH 提供中国区域增强产品。</p>
+<h2>文件格式</h2>
+  <table aria-label="文件内容与适用范围">
+    <thead><tr><th>格式</th><th>文件内容</th><th>使用说明</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">BIN</th><td>原始二进制电文</td><td>按 PPP1 封装读取 B2B、HAS 或 CNAV1 电文。</td></tr>
+      <tr><th scope="row">NAV</th><td>混合广播星历</td><td>按卫星和历元匹配相应广播星历。</td></tr>
+      <tr><th scope="row">SP3</th><td>精密轨道</td><td>计算卫星位置，使用前核对轨道参考点。</td></tr>
+      <tr><th scope="row">CLK</th><td>卫星钟差</td><td>与同一产品系列的轨道、偏差配套使用。</td></tr>
+      <tr><th scope="row">BIA</th><td>信号偏差</td><td>按观测码选取偏差。仅中国区域增强产品包含估计的相位偏差。</td></tr>
+    </tbody>
+  </table>
+  <h2>轨道参考点</h2>
+  <p>RAW 保留各来源的参考点。使用中国区域增强产品时应核对卫星天线相位中心（APC）及其对应信号定义。对比轨道前，请确认双方使用同一参考点，避免重复施加天线偏移改正。</p>
+  <h2>文件日期与更新</h2>
+  <p>目录中的 YYYY 表示四位年份，DDD 表示从 001 开始的三位年积日。BIN 按 UTC 接收日归档，精密轨道、钟差和偏差文件按 GPST 日归档。跨日匹配时，请先统一时间系统。</p>
+  <p>实时解算与 FTP 更新采用不同周期。FTP 计划每小时用当日累计数据更新同名文件，获取后请核对文件覆盖的时段。扩展名为 .gz 的文件需先解压。</p>
+  <div class="links"><a href="#products">查看 FTP 目录 →</a><a href="#monitor">性能监测 →</a></div>
+</section>
+</main>
+</div><footer><b>BAH 产品服务</b><a href="#help">使用说明</a></footer>
+<script>
+const sites='RO01 RO02 RO03 RO04 RO05 RO06 RO07 RO08 RO09 RO10 RO11 RO12 RO13 RO14 RO15 RO16 RO17 RO18 RO19 RO20 RO21 RO22 RO23 RO24 RO25 RO26 RO27 RO28 RO29'.split(' ');
+const byId=id=>document.getElementById(id);
+const monitor=byId('monitor'), picker=byId('monitor-date'), grid=byId('station-grid');
+const firstDay=picker.min, menu=byId('station-select'), plots=byId('panels');
+const viewer=byId('viewer'), large=byId('viewer-image'), frame=byId('viewer-scroll');
+const names={cont:'连续解',reset:'30 分钟重启'};
+const dayMS=86400000;
+const iso=t=>new Date(t).toISOString().slice(0,10);
+const offline=location.protocol==='file:'||document.querySelector('meta[name=bah-mode]')?.content!=='live';
+const snapshotDay=document.querySelector('meta[name=snapshot-day]').content;
+const today=()=>offline?snapshotDay:iso(Date.now()+18000);
+if(offline){
+  picker.min=snapshotDay;
+  picker.disabled=true;
+  byId('latest').textContent='快照';
+  byId('latest').disabled=true;
+}
+const epoch=date=>Date.parse(date+'T00:00:00Z');
+const doy=date=>String(1+(epoch(date)-epoch(date.slice(0,4)+'-01-01'))/dayMS).padStart(3,'0');
+let site='RO01', mode='cont', historical=null, batch=0, auto=0;
+let scale=1;
+function fit(multiplier=1){
+  scale=Math.max(1,Math.min(6,multiplier));
+  const full=Math.min(frame.clientWidth,frame.clientHeight*large.naturalWidth/large.naturalHeight);
+  large.style.width=Math.round(full*scale)+'px';
+  byId('scale-down').disabled=scale<=1;
+  byId('scale-up').disabled=scale>=6;
+  if(scale===1) frame.scrollTo(0,0);
+}
+function openPlot(img,description){
+  byId('viewer-title').textContent=description;
+  large.alt=description;
+  large.onload=()=>fit();
+  large.src=img.src;
+  viewer.showModal();
+  frame.scrollTo(0,0);
+  if(large.complete&&large.naturalWidth) fit();
+}
+byId('close-viewer').onclick=()=>viewer.close();
+byId('scale-fit').onclick=()=>fit();
+byId('scale-up').onclick=()=>fit(scale*1.5);
+byId('scale-down').onclick=()=>fit(scale/1.5);
+window.addEventListener('resize',()=>{if(viewer.open&&large.naturalWidth)fit(scale)});
+viewer.addEventListener('click',e=>{
+  const rect=viewer.getBoundingClientRect();
+  if(e.target===viewer&&(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom))viewer.close();
+});
+viewer.addEventListener('close',()=>{large.onload=null;large.removeAttribute('src')});
+const locations={"RO01":[103,31.5],"RO02":[126,52],"RO03":[90.5,46.5],"RO04":[81,45],"RO05":[85.5,38],"RO06":[119,43],"RO07":[108,39],"RO08":[120,25.5],"RO09":[98.5,31.5],"RO10":[108.5,27],"RO11":[103,41.5],"RO12":[134.5,48],"RO13":[94.5,43],"RO14":[115.5,36],"RO15":[80,37],"RO16":[95.5,38],"RO17":[127.5,44],"RO18":[105.5,34],"RO19":[102.5,26.5],"RO20":[92.5,30],"RO21":[122.5,37.5],"RO22":[86,44.5],"RO23":[109,18.5],"RO24":[113,41],"RO25":[75,39.5],"RO26":[101.5,21.5],"RO27":[113.5,22],"RO28":[119,32],"RO29":[112.5,31]};
+const svg=byId('net-svg'), tip=byId('net-tip'), box=byId('net-map');
+const netBody=byId('net-body'), fold=byId('net-fold');
+function highlightSite(){
+  for(const node of svg.querySelectorAll('.pin')) node.setAttribute('aria-pressed',String(site===node.dataset.station));
+}
+function netPlot(){
+  const w=svg.clientWidth,h=svg.clientHeight;
+  if(!w||!h)return;
+  svg.replaceChildren();tip.hidden=true;
+  svg.classList.toggle('compact',w<700);
+  const small=w<550, left=small?32:48,right=w-(small?10:20),top=small?13:17,bottom=h-(small?26:31);
+  const x=n=>left+(n-71)*(right-left)/68, y=n=>bottom-(n-15)*(bottom-top)/40;
+  const pos=([lon,lat])=>[x(lon),y(lat)];
+  function draw(tag,attrs,parent=svg,str){
+    const o=document.createElementNS('http://www.w3.org/2000/svg',tag);
+    for(const k in attrs)o.setAttribute(k,String(attrs[k]));
+    if(str!==undefined)o.textContent=str;
+    parent.appendChild(o);return o;
+  }
+  function line(x1,y1,x2,y2,color,dash='none'){
+    draw('line',{x1,y1,x2,y2,stroke:color,'stroke-dasharray':dash,'stroke-width':1});
+  }
+  draw('rect',{x:left,y:top,width:right-left,height:bottom-top,fill:'#f2f7fa',stroke:'#bed2df'});
+  for(let lon=75;lon<=135;lon+=5){
+    const main=lon%10===0;
+    if(small&&!main)continue;
+    line(x(lon),top,x(lon),bottom,main?'#cfdee8':'#dde8ef',main?'none':'3 5');
+    if(main)draw('text',{class:'axis',x:x(lon),y:bottom+18,'text-anchor':'middle'},svg,lon+'°E');
+  }
+  for(let lat=20;lat<=50;lat+=5){
+    const main=lat%10===0;
+    line(left,y(lat),right,y(lat),main?'#cfdee8':'#dde8ef',main?'none':'3 5');
+    if(main||!small)draw('text',{class:'axis',x:left-(small?4:9),y:y(lat)+4,'text-anchor':'end'},svg,lat+'°N');
+  }
+  const blocked=[];
+  function reserve(a,b,dx,dy){blocked.push([a-dx,b-dy,a+dx,b+dy])}
+  const collide=(a,b,dx,dy)=>blocked.filter(([l,t,r,f])=>a+dx>l&&a-dx<r&&b+dy>t&&b-dy<f).length;
+  
+  const points=sites.map(k=>[k,...pos(locations[k])]);
+  for(const [,a,b] of points){reserve(a,b,small?8:11,small?8:11);}
+  const dx=small?18:24,dy=small?8:10;
+  for(const [k,a,b] of points){
+    const offsets=[[dx+12,0],[-dx-12,0],[0,-dy-11],[0,dy+11],[dx+7,-dy-6],[-dx-7,-dy-6],[dx+7,dy+6],[-dx-7,dy+6]];
+    const candidates=offsets.concat(offsets.map(([x,y])=>[1.4*x,1.55*y])).map(([ox,oy],i)=>{
+      const X=Math.min(right-dx-1,Math.max(left+dx+1,a+ox));
+      const Y=Math.min(bottom-dy-1,Math.max(top+dy+1,b+oy));
+      return [X,Y,100*collide(X,Y,dx,dy)+(Math.abs(X-a)<dx+7&&Math.abs(Y-b)<dy+7?500:0)+i+Math.abs(X-a-ox)+Math.abs(Y-b-oy)];
+    });
+    const [X,Y,score]=candidates.sort((l,r)=>l[2]-r[2])[0];
+    reserve(X,Y,dx,dy);
+    const g=draw('g',{class:score>=100?'pin crowded':'pin',role:'button',tabindex:0,'data-station':k,'aria-label':'选择监测站 '+k});
+    if(Math.abs(X-a)>dx+15||Math.abs(Y-b)>dy+14)draw('line',{x1:a,y1:b,x2:X,y2:Y,stroke:'#8faabf','stroke-width':1},g);
+    draw('circle',{cx:a,cy:b,r:small?11:14,fill:'transparent'},g);
+    draw('circle',{class:'ring',cx:a,cy:b,r:small?8:10,fill:'#008475', 'fill-opacity':.1,stroke:'#008475','stroke-width':1.5},g);
+    draw('circle',{class:'core',cx:a,cy:b,r:small?5.2:6.7},g);
+    draw('rect',{class:'tag-bg',x:X-dx,y:Y-dy,width:dx*2,height:dy*2,rx:3,fill:'#007d70'},g);
+    draw('text',{x:X,y:Y+.5,'dominant-baseline':'middle','text-anchor':'middle','font-size':small?10:12.5},g,k);
+    function select(){tip.hidden=true;setStation(k)}
+    g.onclick=select;
+    g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select()}};
+    g.onpointerenter=e=>{
+      if(e.pointerType==='touch')return;
+      tip.textContent=k+(k===site?' · 当前站':' · 查看定位序列');tip.hidden=false;
+      tip.style.left=Math.min(w-tip.offsetWidth-4,Math.max(4,a-tip.offsetWidth/2))+'px';
+      tip.style.top=(b>58?b-51:b+15)+'px';
+    };
+    g.onpointerleave=()=>tip.hidden=true;
+  }
+  highlightSite();
+}
+fold.onclick=()=>{
+  netBody.hidden=!netBody.hidden;
+  fold.textContent=netBody.hidden?'展开站网':'收起站网';
+  fold.setAttribute('aria-expanded',String(!netBody.hidden));
+  if(!netBody.hidden)netPlot();
+};
+new ResizeObserver(netPlot).observe(box);
+
+const search=byId('station-search'), matchStatus=byId('match-status');
+function searchMatches(){
+  const value=search.value.trim().toUpperCase();
+  const query=/^[0-9]+$/.test(value)?'RO'+value:value;
+  return sites.filter(code=>code.startsWith(query));
+}
+function restoreStations(){
+  for(const button of grid.children)button.hidden=false;
+  matchStatus.textContent='';
+}
+search.oninput=()=>{
+  const matches=searchMatches();
+  for(const button of grid.children)button.hidden=!matches.includes(button.dataset.site);
+  matchStatus.textContent=!search.value?'':matches.length?matches.length+' 站':'未找到';
+  if(matches.length===1)setStation(matches[0]);
+};
+byId('find-station').onsubmit=e=>{
+  e.preventDefault();
+  const text=search.value.trim().toUpperCase();
+  if(!text)return;
+  const code=/^(RO)?[1-9]$/.test(text)?'RO0'+text.slice(-1):searchMatches()[0];
+  if(code&&sites.includes(code)){
+    setStation(code);
+    search.value='';
+    restoreStations();
+  }else matchStatus.textContent='未找到';
+};
+function setStation(value){
+  if(!searchMatches().includes(value)){
+    search.value='';
+    restoreStations();
+  }
+  if(!sites.includes(value))return;
+  site=value;
+  renderPlots();
+}
+for(const name of sites){
+  const button=document.createElement('button');
+  button.textContent=name;
+  button.dataset.site=name;
+  button.onclick=()=>setStation(name);
+  grid.append(button);
+  menu.add(new Option(name,name));
+}
+menu.onchange=()=>setStation(menu.value);
+for(const button of byId('modes').querySelectorAll('button')){
+  button.onclick=()=>{mode=button.dataset.mode;renderPlots()};
+}
+function chooseDay(date){
+  if(offline)return;
+  const current=today();
+  if(!date||date<firstDay||date>current||!Number.isFinite(epoch(date))){
+    picker.value=historical||current;
+    return;
+  }
+  historical=date===current?null:date;
+  renderPlots();
+}
+picker.onchange=()=>chooseDay(picker.value);
+byId('latest').onclick=()=>{historical=null;renderPlots()};
+byId('prev-day').onclick=()=>chooseDay(iso(epoch(historical||today())-dayMS));
+byId('next-day').onclick=()=>chooseDay(iso(epoch(historical||today())+dayMS));
+byId('refresh').onclick=()=>renderPlots();
+function addPlot(kind,station,date,live,version){
+  const figure=byId('plot-template').content.firstElementChild.cloneNode(true);
+  const source=figure.querySelector('.source'), waiting=figure.querySelector('.waiting');
+  const opener=figure.querySelector('.image-open'), link=figure.querySelector('.download');
+  const filename='compare_'+kind+'.png', key=station+'/'+filename;
+  const folder=live?'latest':'daily/'+date.slice(0,4)+'/'+doy(date);
+  const url='https://taofs.kplgnss.com:8091/s/fk_9zp6h47SMi6UPAgTF7r4BF1gXZbcsjgEUHvtaKdBFaI/monitor/'+folder+'/'+key+'?v='+Date.now()+'-'+version;
+  const title=station+' '+names[kind];
+  figure.dataset.mode=kind;
+  figure.dataset.site=station;
+  figure.querySelector('.plot-title').textContent=names[kind];
+  opener.setAttribute('aria-label','放大查看 '+title);
+  plots.append(figure);
+  const current=()=>version===batch&&figure.isConnected;
+  function failed(){
+    if(!current())return;
+    source.className='source failed';
+    if(offline){
+      source.textContent='本地快照不可用';
+      waiting.textContent='请检查此目录下是否包含所选监测站的图片。';
+      return;
+    }
+    source.textContent=live?'最新图暂不可用':'日图暂不可用';
+    waiting.textContent=live?'未能读取该站最新图，请稍后刷新。':date+'（GPST）的日图尚未发布或暂时无法读取，请稍后刷新。';
+  }
+  function display(img){
+    if(!current())return;
+    const label=offline?(location.protocol==='file:'?'本地快照':'静态快照')+' · '+snapshotDay+' GPST · 不自动更新':live?'在线图片 · 北京时间 '+new Date().toLocaleTimeString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false})+' 读取 · 每 10 分钟更新':date+' GPST · 日图';
+    source.className='source'+(offline?' fallback':'');
+    source.textContent=label;
+    img.alt=title+'，'+label+'，PPP 与 PPP-AR 定位误差及用星数';
+    img.className='plot-photo';
+    opener.replaceChildren(img);
+    opener.hidden=false;
+    waiting.hidden=true;
+    figure.querySelector('.plot-links').hidden=false;
+    link.href=img.src;
+    const enlarge=()=>openPlot(img,title+' · '+label);
+    opener.onclick=enlarge;
+    figure.querySelector('.zoom').onclick=enlarge;
+  }
+  function request(src){
+    const img=new Image();
+    img.referrerPolicy='no-referrer';
+    let done=false;
+    function finish(ok){
+      if(done)return;
+      done=true;
+      clearTimeout(timeout);
+      img.onload=img.onerror=null;
+      if(!current())return;
+      if(ok){display(img);return}
+      img.removeAttribute('src');
+      failed();
+    }
+    const timeout=setTimeout(()=>finish(false),9000);
+    img.onload=()=>finish(img.naturalWidth>0);
+    img.onerror=()=>finish(false);
+    img.src=src;
+  }
+  request(url);
+}
+function renderPlots(){
+  if(monitor.hidden)return;
+  const version=++batch;
+  const now=today(),date=historical||now;
+  clearTimeout(auto);
+  if(viewer.open)viewer.close();
+  plots.replaceChildren();
+  plots.classList.toggle('both',mode==='both');
+  byId('site-title').textContent=menu.value=site;
+  highlightSite();
+  for(const el of grid.children)el.setAttribute('aria-pressed',String(el.dataset.site===site));
+  for(const el of byId('modes').children)el.setAttribute('aria-pressed',String(el.dataset.mode===mode));
+  byId('latest').setAttribute('aria-pressed',String(!historical));
+  picker.max=now;
+  picker.value=date;
+  byId('doy').textContent='年积日 '+doy(date);
+  byId('prev-day').disabled=offline||date<=firstDay;
+  byId('next-day').disabled=offline||date>=now;
+  for(const kind of (mode==='both'?['cont','reset']:[mode]))addPlot(kind,site,date,!historical,version);
+  auto=scheduleRefresh();
+}
+function scheduleRefresh(){
+  if(offline)return 0;
+  // Upload starts at minute 01, 11, ... each hour. Leave time for verification.
+  const now=Date.now(), period=600000, offset=100000;
+  return setTimeout(autoRefresh,period-((now-offset)%period));
+}
+function autoRefresh(){
+  picker.max=today();
+  if(historical){byId('next-day').disabled=historical>=today();auto=scheduleRefresh();return}
+  if(viewer.open){auto=setTimeout(autoRefresh,15000);return}
+  renderPlots();
+}
+function updateMonitor(active){
+  clearTimeout(auto);
+  ++batch;
+  byId('stations').hidden=!active;
+  document.body.classList.toggle('monitoring',active);
+  if(active)renderPlots();
+  else if(viewer.open)viewer.close();
+}
+
+document.addEventListener('visibilitychange',()=>{
+  if(!offline && !document.hidden && !monitor.hidden && !historical && !viewer.open) renderPlots();
+});
+const pages = [...document.querySelectorAll('main > section')];
+const links = document.querySelectorAll('nav a');
+function showPage() {
+  const active = pages.find(page => '#' + page.id === location.hash) || monitor;
+  for (const page of pages) page.hidden = page !== active;
+  for (const link of links) {
+    if (link.hash === '#' + active.id) {
+      link.setAttribute('aria-current', 'page');
+      document.title = link.textContent + ' · BAH 产品服务';
+    } else link.removeAttribute('aria-current');
+  }
+  updateMonitor(active===monitor);
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', showPage);
+window.addEventListener('DOMContentLoaded',showPage);
+</script>
+</body>
+</html>
