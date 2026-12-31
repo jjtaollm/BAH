@@ -433,9 +433,38 @@ body:has(#viewer[open]){overflow:hidden}
  #monitor .net-legend span{gap:5px}
  #station-select{max-width:63%}
 }
+
+#language-toggle{position:absolute;right:30px;top:23px;z-index:1;background:#153962;color:#fff;border:1px solid #a3bad2;border-radius:4px;cursor:pointer;font:600 14px/1.5 Arial,"Microsoft YaHei",sans-serif;padding:5px 15px}
+#language-toggle:hover,#language-toggle:focus-visible{background:#fff;color:#153962}
+html:lang(en) main small:not(#service-title){display:none}
+html:lang(en) main p{text-align:left}
+html:lang(en) #home p{text-indent:0}
+html:lang(en) nav,html:lang(en) main :is(h1,h2),html:lang(en) #monitor{font-family:Georgia,"Times New Roman",serif}
+html:lang(en) nav h3{letter-spacing:0}
+html:lang(en) .compare :is(th,td){white-space:normal;overflow-wrap:anywhere}
+html:lang(en) #stream-request .actions{flex-wrap:wrap}
+@media(max-width:850px){
+  #language-toggle{right:4%;top:14px;padding:4px 10px;font-size:13px}
+  html:lang(en) nav div:first-of-type{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  html:lang(en) nav a{text-align:center;padding:7px 0}
+}
+@media(max-width:620px){
+  html:lang(en) #modes{grid-template-columns:1.2fr 1.4fr 1fr;font-size:13px}
+  html:lang(en) #monitor #latest{padding:0 7px}
+  html:lang(en) #monitor .net-top{flex-wrap:wrap}
+  html:lang(en) .compare th:first-child{width:26%}
+  html:lang(en) .compare b{font-size:14px;margin:0}
+  html:lang(en) #monitor .net-top h2{letter-spacing:0;font-size:14px}
+}
+@media(max-width:400px){
+  html:lang(en) #monitor #map-switch{order:4;margin:0}
+  html:lang(en) #monitor #net-fold{margin-left:auto}
+  html:lang(en) #monitor .net-stats{order:5;width:auto}
+}
 </style></head><body class="monitoring">
 <header>
-<div class="cn">BAH 产品服务</div>
+<button type="button" id="language-toggle" lang="en">English</button>
+<div class="cn" data-en="BAH Product Services">BAH 产品服务</div>
 <div class="en">PPP-B2b and Galileo HAS Products</div>
 <svg width="350" height="136" viewBox="0 0 350 136" aria-hidden="true" fill="none" stroke="#92b5d9" stroke-width=".8">
 <g transform="translate(201 116) rotate(20)" opacity=".55"><circle r="101"/>
@@ -443,143 +472,143 @@ body:has(#viewer[open]){overflow:hidden}
 <ellipse cy="-92" rx="41.677331968349414" ry="10"/><ellipse cy="-72" rx="70.83078426785913" ry="10"/><ellipse cy="-45" rx="90.42123644365851" ry="10"/><ellipse cy="-14" rx="100.024996875781" ry="10"/><ellipse cy="18" rx="99.38309715439543" ry="10"/><ellipse cy="47" rx="89.39798655450804" ry="10"/></g>
 <path d="M12 128Q130 4 347 19M87 0Q285 41 330 137M40 133Q130 125 312 0" stroke="#b6cce2"/>
 <g fill="#e5c27f" stroke="none"><circle cx="75" cy="76" r="3"/><circle cx="283" cy="81" r="3"/><circle cx="257" cy="36" r="3"/></g></svg></header>
-<div class="layout"><nav aria-label="主导航"><h3>栏目导航</h3><div>
-<a href="#home">首页</a><a href="#catalog">产品介绍</a><a href="#products">数据下载</a><a href="#monitor">性能监测</a><a href="#help">使用说明</a><a href="#updates">维护记录</a>
-</div><div id="stations"><h3>监测站 <span>29 站</span></h3>
-<div id="station-grid" role="group" aria-label="选择监测站"></div></div></nav>
+<div class="layout"><nav aria-label="主导航" data-en-aria-label="Main navigation"><h3 data-en="Navigation">栏目导航</h3><div>
+<a href="#home" data-en="Home">首页</a><a href="#catalog" data-en="Products">产品介绍</a><a href="#products" data-en="Downloads">数据下载</a><a href="#monitor" data-en="Monitoring">性能监测</a><a href="#help" data-en="User Guide">使用说明</a><a href="#updates" data-en="Updates">维护记录</a>
+</div><div id="stations"><h3><strong data-en="Stations ">监测站 </strong><span data-en="29 sites">29 站</span></h3>
+<div id="station-grid" role="group" aria-label="选择监测站" data-en-aria-label="Select a station"></div></div></nav>
 <main>
 <section id="home" hidden>
-<h1>产品概况<small>Overview</small></h1>
-<p>BAH（B2b and HAS）产品系列包括北斗三号 PPP-B2b、Galileo HAS 原始产品，和与之兼容的面向中国区域的精密定位实时增强产品。</p>
-<p><a href="#catalog">BAH-RAW 原始产品</a>包括原始电文、混合广播星历和解码后的轨道、钟差及码偏差。PPP-B2b 与 Galileo HAS 的解码产品按来源分别存放，便于独立评估两种服务。</p>
-<p><a href="#catalog">BAH-ENH 中国区域增强产品</a>利用中国区域观测数据解算，提供轨道、钟差、修正后的码偏差和估计的实时相位偏差，可用于区域 PPP-AR。</p>
-<h2>文件更新与下载<small>Data Access</small></h2>
-<p>BAH 实时产品（RTS）按日归档。FTP 每 12 小时更新一次当日累计数据。原始电文按 UTC 接收日期归档，轨道、钟差和偏差文件按 GPS 时间（GPST）归档。</p>
-<p>可在<a href="#products">数据下载</a>页查看 FTP 目录结构。各类文件的格式、时间系统和轨道参考点见<a href="#help">使用说明</a>。</p>
-<h2>服务状态<small>Service Status</small></h2>
+<h1><span data-en="Overview">产品概况</span><small>Overview</small></h1>
+<p data-en="BAH (B2b and HAS) provides raw products from BeiDou-3 PPP-B2b and Galileo HAS, along with compatible real-time augmentation products for precise positioning in China.">BAH（B2b and HAS）产品系列包括北斗三号 PPP-B2b、Galileo HAS 原始产品，和与之兼容的面向中国区域的精密定位实时增强产品。</p>
+<p><a href="#catalog" data-en="BAH-RAW">BAH-RAW 原始产品</a><span data-en=" includes raw messages, mixed broadcast ephemerides and decoded orbits, clocks and code biases. Separate archives for PPP-B2b and Galileo HAS let you evaluate each service independently.">包括原始电文、混合广播星历和解码后的轨道、钟差及码偏差。PPP-B2b 与 Galileo HAS 的解码产品按来源分别存放，便于独立评估两种服务。</span></p>
+<p><a href="#catalog" data-en="BAH-ENH">BAH-ENH 中国区域增强产品</a><span data-en=" uses observations from stations across China to provide orbits, clocks, corrected code biases and real-time phase bias estimates for regional precise point positioning with ambiguity resolution (PPP-AR).">利用中国区域观测数据解算，提供轨道、钟差、修正后的码偏差和估计的实时相位偏差，可用于区域 PPP-AR。</span></p>
+<h2><span data-en="Data Access">文件更新与下载</span><small>Data Access</small></h2>
+<p data-en="BAH archives real-time products (RTS) daily and updates the cumulative files on the FTP server every 12 hours. Raw messages are filed by reception date in UTC. Orbit, clock and bias files follow GPS time (GPST).">BAH 实时产品（RTS）按日归档。FTP 每 12 小时更新一次当日累计数据。原始电文按 UTC 接收日期归档，轨道、钟差和偏差文件按 GPS 时间（GPST）归档。</p>
+<p><span data-en="See ">可在</span><a href="#products" data-en="Downloads">数据下载</a><span data-en=" for the FTP directory structure. For file formats, time systems and orbit reference points, see the ">页查看 FTP 目录结构。各类文件的格式、时间系统和轨道参考点见</span><a href="#help" data-en="User Guide">使用说明</a><span data-en=".">。</span></p>
+<h2><span data-en="Service Status">服务状态</span><small>Service Status</small></h2>
 <ul>
-<li>BAH-ENH 每 5 秒解算一次，实时播发产品已转为 IGS SSR 格式播发，包括实时轨道、钟差、伪距、相位偏差改正数，具体接入点可<button type="button" class="request-link" aria-haspopup="dialog" aria-controls="stream-request">在此申请</button>。</li>
-<li><a href="#monitor">性能监测</a>展示中国多个监测站的连续解和 30 分钟重启定位结果。产品调整及发布进展见<a href="#updates">维护记录</a>。</li>
+<li><span data-en="BAH-ENH computes orbit, clock, code bias and phase bias corrections every 5 seconds and streams them in IGS SSR format. ">BAH-ENH 每 5 秒解算一次，实时播发产品已转为 IGS SSR 格式播发，包括实时轨道、钟差、伪距、相位偏差改正数，具体接入点可</span><button type="button" class="request-link" aria-haspopup="dialog" aria-controls="stream-request" data-en="Request access">在此申请</button><span data-en=".">。</span></li>
+<li><a href="#monitor" data-en="Monitoring">性能监测</a><span data-en=" shows continuous solutions and solutions restarted every 30 minutes at stations across China. For product changes and releases, see ">展示中国多个监测站的连续解和 30 分钟重启定位结果。产品调整及发布进展见</span><a href="#updates" data-en="Updates">维护记录</a><span data-en=".">。</span></li>
 </ul>
 </section>
-<section id="updates" hidden><h1>维护记录<small>Product Updates</small></h1>
-<h2>2026 年 12 月 29 日</h2>
-<ul><li>完成日文件累计更新和 FTP 传输测试，验证了传输中断后重新上传的流程。正式下载服务尚未开放。</li><li>统一原始与增强产品的 SP3、CLK 文件头中的产品来源标识。轨道参考点请查阅 SP3 文件头的 REFPOINT 字段。</li></ul>
-<p><a href="#products">查看 FTP 目录</a>　<a href="#help">查看文件格式说明</a></p></section>
+<section id="updates" hidden><h1><span data-en="Updates">维护记录</span><small>Product Updates</small></h1>
+<h2 data-en="29 December 2026">2026 年 12 月 29 日</h2>
+<ul><li data-en="The initial website is complete. The download service is now open.">完成了网站的初步建设，正式下载服务已开放。</li><li data-en="Product source identifiers are now consistent across the SP3 and CLK headers of both raw and enhanced products. See REFPOINT in the SP3 header for the orbit reference point.">统一原始与增强产品的 SP3、CLK 文件头中的产品来源标识。轨道参考点请查阅 SP3 文件头的 REFPOINT 字段。</li></ul>
+<p><a href="#products" data-en="Browse FTP directories">查看 FTP 目录</a>　<a href="#help" data-en="View file formats">查看文件格式说明</a></p></section>
 <section id="catalog" hidden>
-  <h1>产品介绍</h1><table class="compare" aria-label="原始产品与中国区域增强产品对照">
-    <thead><tr><th>对比项</th><th><b>BAH-RAW</b>原始产品</th><th><b>BAH-ENH</b>中国区域增强产品</th></tr></thead>
+  <h1 data-en="Products">产品介绍</h1><table class="compare" aria-label="原始产品与中国区域增强产品对照" data-en-aria-label="Comparison of raw and regional augmentation products">
+    <thead><tr><th data-en="Feature">对比项</th><th><b>BAH-RAW</b><span data-en="Raw products">原始产品</span></th><th><b>BAH-ENH</b><span data-en="Regional augmentation for China">中国区域增强产品</span></th></tr></thead>
     <tbody>
-      <tr><th scope="row">处理方式</th><td>独立解码，保留原始参考点</td><td>利用中国区域观测数据再解算</td></tr>
-      <tr><th scope="row">轨道与钟差</th><td>SP3、CLK</td><td>SP3、CLK</td></tr>
-      <tr class="bias"><th scope="row">偏差 BIA</th><td>仅码偏差</td><td>修正后的码偏差与估计的相位偏差</td></tr>
-      <tr><th scope="row">配套文件</th><td>原始电文 BIN、混合广播星历 NAV</td><td>无</td></tr>
-      <tr><th scope="row">适用场景</th><td>电文回放、解码验证、原始产品评估与浮点 PPP 验证</td><td>区域浮点 PPP 验证与模糊度固定（PPP-AR）</td></tr>
+      <tr><th scope="row" data-en="Processing">处理方式</th><td data-en="Decoded separately, preserving the original reference points">独立解码，保留原始参考点</td><td data-en="Reprocessed using observations from stations across China">利用中国区域观测数据再解算</td></tr>
+      <tr><th scope="row" data-en="Orbits and clocks">轨道与钟差</th><td data-en="SP3 and CLK">SP3、CLK</td><td data-en="SP3 and CLK">SP3、CLK</td></tr>
+      <tr class="bias"><th scope="row" data-en="Biases (BIA)">偏差 BIA</th><td data-en="Code biases only">仅码偏差</td><td data-en="Corrected code biases and estimated phase biases">修正后的码偏差与估计的相位偏差</td></tr>
+      <tr><th scope="row" data-en="Other files">配套文件</th><td data-en="Raw messages (BIN) and mixed broadcast ephemerides (NAV)">原始电文 BIN、混合广播星历 NAV</td><td data-en="None">无</td></tr>
+      <tr><th scope="row" data-en="Applications">适用场景</th><td data-en="Message replay, decoder validation, raw product evaluation and float PPP tests">电文回放、解码验证、原始产品评估与浮点 PPP 验证</td><td data-en="Regional float PPP tests and ambiguity resolution (PPP-AR)">区域浮点 PPP 验证与模糊度固定（PPP-AR）</td></tr>
     </tbody>
   </table>
   
-  <p>两类产品使用相同的改正数来源，GPS 和 BDS 采用北斗 PPP-B2b，Galileo 采用 Galileo HAS。</p>
+  <p data-en="Both product families use PPP-B2b corrections for GPS and BeiDou (BDS) and Galileo HAS corrections for Galileo.">两类产品使用相同的改正数来源，GPS 和 BDS 采用北斗 PPP-B2b，Galileo 采用 Galileo HAS。</p>
   <article>
-    <h3>BAH-RAW　原始产品</h3>
-    <p>分别解码 PPP-B2b 和 Galileo HAS 电文，保留各来源的原始参考点。轨道文件采用 SP3 格式，钟差文件采用 CLK 格式，BIA 文件仅含码偏差。</p>
-    <p>原始数据按 B2B、HAS 和 CNAV1 分为三种 BIN 文件，按天保存。RAW 目录还包括混合广播星历 NAV，可用于电文回放和解码验证。</p>
+    <h3 data-en="BAH-RAW · Raw products">BAH-RAW　原始产品</h3>
+    <p data-en="BAH decodes PPP-B2b and Galileo HAS messages separately and preserves the original reference point of each service. SP3 files contain orbits, CLK files contain clocks and BIA files contain code biases only.">分别解码 PPP-B2b 和 Galileo HAS 电文，保留各来源的原始参考点。轨道文件采用 SP3 格式，钟差文件采用 CLK 格式，BIA 文件仅含码偏差。</p>
+    <p data-en="The archive stores B2B, HAS and CNAV1 messages in separate daily BIN files. The RAW directory also contains mixed broadcast ephemerides (NAV) for message replay and decoder validation.">原始数据按 B2B、HAS 和 CNAV1 分为三种 BIN 文件，按天保存。RAW 目录还包括混合广播星历 NAV，可用于电文回放和解码验证。</p>
   </article>
   <article>
-    <h3>BAH-ENH　中国区域增强产品</h3>
-    <p>中国区域增强产品利用区域观测数据，每 5 秒解算一次。可<button type="button" class="request-link" aria-haspopup="dialog" aria-controls="stream-request">申请</button>获得开放数据流。</p>
-    <p>增强产品包括轨道（SP3）、钟差（CLK）和偏差（BIA）文件。BIA 文件提供修正后的码偏差和估计的相位偏差，可用于区域 PPP-AR。</p>
+    <h3 data-en="BAH-ENH · Regional augmentation for China">BAH-ENH　中国区域增强产品</h3>
+    <p><span data-en="BAH-ENH uses regional observations to compute corrections every 5 seconds. ">中国区域增强产品利用区域观测数据，每 5 秒解算一次。可</span><button type="button" class="request-link" aria-haspopup="dialog" aria-controls="stream-request" data-en="Request access">申请</button><span data-en=" to the real-time stream.">获得开放数据流。</span></p>
+    <p data-en="The enhanced products include orbits (SP3), clocks (CLK) and biases (BIA). The BIA files provide corrected code biases and estimated phase biases for regional PPP-AR.">增强产品包括轨道（SP3）、钟差（CLK）和偏差（BIA）文件。BIA 文件提供修正后的码偏差和估计的相位偏差，可用于区域 PPP-AR。</p>
   </article>
-  <div class="links"><a href="#products">查看 FTP 目录 →</a><a href="#help">文件格式与参考点 →</a></div>
+  <div class="links"><a href="#products" data-en="FTP directories →">查看 FTP 目录 →</a><a href="#help" data-en="File formats and reference points →">文件格式与参考点 →</a></div>
 </section>
 <section id="products" hidden>
-<h1>数据下载<small>Data Download</small></h1>
-<p>FTP 地址为 <code>ftp://119.96.227.190/BAH/</code>，根目录为 <code>/BAH/</code>。在中国区域开展 PPP 或 PPP-AR 定位，请从 <a href="#help">BAH-ENH</a> 下载同一天的轨道、钟差和偏差文件。独立评估 PPP-B2b 或 Galileo HAS 时，请从 BAH-RAW 选择对应来源。</p>
-<h2>FTP 目录<small>Directory Structure</small></h2>
-<table aria-label="BAH 产品的 FTP 目录与文件">
-<thead><tr><th scope="col">产品</th><th scope="col">目录</th><th scope="col">文件内容</th></tr></thead>
+<h1><span data-en="Downloads">数据下载</span><small>Data Download</small></h1>
+<p><span data-en="Connect to ">FTP 地址为 </span><code>ftp://119.96.227.190/BAH/</code><span data-en=" and use ">，根目录为 </span><code>/BAH/</code><span data-en=" as the root directory. For PPP or PPP-AR in China, use ">。在中国区域开展 PPP 或 PPP-AR 定位，请从 </span><a href="#help">BAH-ENH</a><span data-en=" orbit, clock and bias files from the same day. To evaluate PPP-B2b or Galileo HAS independently, select the corresponding source under BAH-RAW."> 下载同一天的轨道、钟差和偏差文件。独立评估 PPP-B2b 或 Galileo HAS 时，请从 BAH-RAW 选择对应来源。</span></p>
+<h2><span data-en="FTP Directory Structure">FTP 目录</span><small>Directory Structure</small></h2>
+<table aria-label="BAH 产品的 FTP 目录与文件" data-en-aria-label="BAH directories and files on the FTP server">
+<thead><tr><th scope="col" data-en="Product">产品</th><th scope="col" data-en="Directory">目录</th><th scope="col" data-en="Contents">文件内容</th></tr></thead>
 <tbody>
-<tr><th scope="row">BAH-ENH</th><td><code>/BAH/ENH/YYYY/DDD/</code></td><td>中国区域增强产品，含 GPS、Galileo 和北斗的轨道、钟差、码偏差和相位偏差。</td></tr>
-<tr><th scope="row">BAH-RAW</th><td><code>/BAH/RAW/YYYY/DDD/B2B/</code></td><td>PPP-B2b 解码产品，覆盖 GPS 和北斗。含轨道、钟差和码偏差。</td></tr>
-<tr><th scope="row">BAH-RAW</th><td><code>/BAH/RAW/YYYY/DDD/HAS/</code></td><td>Galileo HAS 解码产品，覆盖 GPS 和 Galileo。含轨道、钟差和码偏差。</td></tr>
-<tr><th scope="row">原始电文</th><td><code>/BAH/RAW/YYYY/DDD/BIN/</code></td><td>PPP-B2b 和 Galileo HAS 原始录包，以及北斗 CNAV1 电文。</td></tr>
-<tr><th scope="row">广播星历</th><td><code>/BAH/RAW/YYYY/DDD/NAV/</code></td><td>多系统混合广播星历和北斗 CNAV1 的 RINEX 4.02 兼容文件。</td></tr>
+<tr><th scope="row">BAH-ENH</th><td><code>/BAH/ENH/YYYY/DDD/</code></td><td data-en="Regional augmentation for China with orbits, clocks, code biases and phase biases for GPS, Galileo and BeiDou.">中国区域增强产品，含 GPS、Galileo 和北斗的轨道、钟差、码偏差和相位偏差。</td></tr>
+<tr><th scope="row">BAH-RAW</th><td><code>/BAH/RAW/YYYY/DDD/B2B/</code></td><td data-en="Decoded PPP-B2b orbits, clocks and code biases for GPS and BeiDou.">PPP-B2b 解码产品，覆盖 GPS 和北斗。含轨道、钟差和码偏差。</td></tr>
+<tr><th scope="row">BAH-RAW</th><td><code>/BAH/RAW/YYYY/DDD/HAS/</code></td><td data-en="Decoded Galileo HAS orbits, clocks and code biases for GPS and Galileo.">Galileo HAS 解码产品，覆盖 GPS 和 Galileo。含轨道、钟差和码偏差。</td></tr>
+<tr><th scope="row" data-en="Raw messages">原始电文</th><td><code>/BAH/RAW/YYYY/DDD/BIN/</code></td><td data-en="Raw PPP-B2b and Galileo HAS recordings and BeiDou CNAV1 messages.">PPP-B2b 和 Galileo HAS 原始录包，以及北斗 CNAV1 电文。</td></tr>
+<tr><th scope="row" data-en="Broadcast ephemerides">广播星历</th><td><code>/BAH/RAW/YYYY/DDD/NAV/</code></td><td data-en="Mixed multi-GNSS broadcast ephemerides and RINEX 4.02-compatible BeiDou CNAV1 files.">多系统混合广播星历和北斗 CNAV1 的 RINEX 4.02 兼容文件。</td></tr>
 </tbody></table>
-<p class="guide-note"><code>YYYY</code> 为四位年份，<code>DDD</code> 为三位年积日，从 001 开始。原始电文按 UTC 接收日归档，轨道、钟差和偏差按 GPS 时间（GPST）归档。</p>
-<h2>文件名示例<small>File Names</small></h2>
-<p>以 2026 年 12 月 29 日（年积日 363）为例，区域 PPP-AR 需要配套使用 <code>/BAH/ENH/2026/363/</code> 下的三个文件。</p>
+<p class="guide-note"><code>YYYY</code><span data-en=" is the four-digit year. "> 为四位年份，</span><code>DDD</code><span data-en=" is the three-digit day of year, starting at 001. Raw messages use the UTC reception date. Orbit, clock and bias files use GPS time (GPST)."> 为三位年积日，从 001 开始。原始电文按 UTC 接收日归档，轨道、钟差和偏差按 GPS 时间（GPST）归档。</span></p>
+<h2><span data-en="Example File Names">文件名示例</span><small>File Names</small></h2>
+<p><span data-en="For regional PPP-AR on 29 December 2026 (day 363), use these three files from ">以 2026 年 12 月 29 日（年积日 363）为例，区域 PPP-AR 需要配套使用 </span><code>/BAH/ENH/2026/363/</code><span data-en=" together."> 下的三个文件。</span></p>
 <dl class="guide-files">
-<dt>轨道</dt><dd><code>BAM0BAHRTS_20263630000_01D_05S_ORB.SP3.gz</code></dd>
-<dt>钟差</dt><dd><code>BAM0BAHRTS_20263630000_01D_05S_CLK.CLK.gz</code></dd>
-<dt>偏差</dt><dd><code>BAM0BAHRTS_20263630000_01D_00U_OSB.BIA.gz</code></dd>
+<dt data-en="Orbits">轨道</dt><dd><code>BAM0BAHRTS_20263630000_01D_05S_ORB.SP3.gz</code></dd>
+<dt data-en="Clocks">钟差</dt><dd><code>BAM0BAHRTS_20263630000_01D_05S_CLK.CLK.gz</code></dd>
+<dt data-en="Biases">偏差</dt><dd><code>BAM0BAHRTS_20263630000_01D_00U_OSB.BIA.gz</code></dd>
 </dl>
 <details class="guide-extra">
-<summary>查看同日 BAH-RAW 文件名</summary>
-<p>PPP-B2b 和 Galileo HAS 解码文件分别使用 <code>BAM0B2BRTS</code> 和 <code>BAM0HASRTS</code> 前缀。轨道、钟差和偏差的文件名后缀同上，RAW 的 BIA 仅含码偏差。</p>
+<summary data-en="Show BAH-RAW file names for the same day">查看同日 BAH-RAW 文件名</summary>
+<p><span data-en="Decoded PPP-B2b and Galileo HAS files use the prefixes ">PPP-B2b 和 Galileo HAS 解码文件分别使用 </span><code>BAM0B2BRTS</code><span data-en=" and "> 和 </span><code>BAM0HASRTS</code><span data-en=", respectively. Orbit, clock and bias files use the same suffixes as above. RAW BIA files contain code biases only."> 前缀。轨道、钟差和偏差的文件名后缀同上，RAW 的 BIA 仅含码偏差。</span></p>
 <dl class="guide-files">
 <dt>BIN</dt><dd><code>B2B_2026363.bin</code><br><code>HAS_2026363.bin</code><br><code>CNAV1_2026363.bin.gz</code></dd>
 <dt>NAV</dt><dd><code>brdm3630.26p.gz</code><br><code>CNAV1_2026363.rnx.gz</code></dd>
 </dl>
 </details>
-<h2>更新与使用<small>Updates</small></h2>
-<p>FTP 每 12 小时更新一次。按北京时间，20:05 开始发布当天半日版，次日 08:05 开始发布前一天的日终版。各组文件可能分批到达。</p>
-<p><code>01D</code> 表示按日累计，半日版也使用这一标识。日终版沿用同名文件，请重新下载并整套替换，避免重复拼接。使用前请解压 <code>.gz</code> 文件，核对轨道、钟差的共同覆盖时段和偏差的有效区间。</p>
-<div class="links"><a href="#help">查看 APC 参考点与偏差改正方法 →</a></div>
+<h2><span data-en="Updates and File Handling">更新与使用</span><small>Updates</small></h2>
+<p data-en="The FTP server updates every 12 hours. Publication starts at 20:05 Beijing time (UTC+8) for the current half-day and at 08:05 the following morning for the full day. Files may arrive in batches.">FTP 每 12 小时更新一次。按北京时间，20:05 开始发布当天半日版，次日 08:05 开始发布前一天的日终版。各组文件可能分批到达。</p>
+<p><code>01D</code><span data-en=" denotes a cumulative daily file, including the half-day release. The full-day release reuses the same names. Download and replace the complete set to avoid duplicating data. Decompress the "> 表示按日累计，半日版也使用这一标识。日终版沿用同名文件，请重新下载并整套替换，避免重复拼接。使用前请解压 </span><code>.gz</code><span data-en=" files, check the overlap of the orbit and clock data, and verify the bias validity intervals."> 文件，核对轨道、钟差的共同覆盖时段和偏差的有效区间。</span></p>
+<div class="links"><a href="#help" data-en="APC reference points and bias corrections →">查看 APC 参考点与偏差改正方法 →</a></div>
 </section>
 <section id="monitor" aria-labelledby="monitor-heading">
-<h1 id="monitor-heading">定位性能监测 <small id="service-title">BAH-ENH</small></h1>
-<div id="service-switch" role="group" aria-label="监测服务">
-  <button type="button" data-service="bah" aria-pressed="true"><b>BAH-ENH</b>区域增强</button>
-  <button type="button" data-service="global" aria-pressed="false"><b>Global SSR</b>全球增强</button>
+<h1 id="monitor-heading"><span data-en="Positioning Performance ">定位性能监测 </span><small id="service-title">BAH-ENH</small></h1>
+<div id="service-switch" role="group" aria-label="监测服务" data-en-aria-label="Monitoring service">
+  <button type="button" data-service="bah" aria-pressed="true"><b>BAH-ENH</b><span data-en="Regional">区域增强</span></button>
+  <button type="button" data-service="global" aria-pressed="false"><b>Global SSR</b><span data-en="Global">全球增强</span></button>
 </div>
-<section id="net" aria-label="站网分布">
+<section id="net" aria-label="站网分布" data-en-aria-label="Station network">
   <div class="net-top">
-    <h2>站网分布</h2>
-    <span class="net-stats">29 个监测站</span>
-    <div id="map-switch" role="group" aria-label="地图范围" hidden>
-      <button type="button" data-view="world" aria-pressed="true">全球</button>
-      <button type="button" data-view="china" aria-pressed="false">中国区域</button>
+    <h2 data-en="Station Network">站网分布</h2>
+    <span class="net-stats" data-en="29 stations">29 个监测站</span>
+    <div id="map-switch" role="group" aria-label="地图范围" data-en-aria-label="Map extent" hidden>
+      <button type="button" data-view="world" aria-pressed="true" data-en="World">全球</button>
+      <button type="button" data-view="china" aria-pressed="false" data-en="China">中国区域</button>
     </div>
-    <button type="button" id="net-fold" aria-expanded="true" aria-controls="net-body">收起站网</button>
+    <button type="button" id="net-fold" aria-expanded="true" aria-controls="net-body" data-en="Hide map">收起站网</button>
   </div>
   <div id="net-body">
     <div id="net-map">
-      <svg id="net-svg" role="group" aria-label="站网经纬度示意图，选择站点切换定位序列"></svg>
+      <svg id="net-svg" role="group" aria-label="站网经纬度示意图，选择站点切换定位序列" data-en-aria-label="Station map. Select a station to view its time series."></svg>
       <div id="net-tip" role="tooltip" hidden></div>
     </div>
     <div class="net-legend">
-      <span><i class="mark chosen"></i>当前站</span>
-      <span><i class="mark sample"></i>已接入</span>
-      <span id="pending-legend" hidden><i class="mark pending"></i>待接入</span>
+      <span><i class="mark chosen"></i><span data-en="Selected">当前站</span></span>
+      <span><i class="mark sample"></i><span data-en="Active">已接入</span></span>
+      <span id="pending-legend" hidden><i class="mark pending"></i><span data-en="Pending">待接入</span></span>
     </div>
-    <div class="net-note"><span id="net-hint"></span> 国内站坐标按 0.5° 取整。<span id="igs-credit" hidden>海外站坐标来自 IGS。</span><span id="net-credit">陆地轮廓来自 Natural Earth。</span></div>
+    <div class="net-note"><span id="net-hint"></span><span data-en=" Coordinates in China are rounded to the nearest 0.5°. "> 国内站坐标按 0.5° 取整。</span><span id="igs-credit" hidden data-en="Overseas station coordinates from IGS. ">海外站坐标来自 IGS。</span><span id="net-credit" data-en="Land outlines from Natural Earth.">陆地轮廓来自 Natural Earth。</span></div>
   </div>
 </section>
 <div class="net-plots-title">
-  <h2>定位序列</h2>
+  <h2 data-en="Time Series">定位序列</h2>
   <span id="site-title">RO01</span>
-  <select id="station-select" aria-label="选择监测站"></select>
+  <select id="station-select" aria-label="选择监测站" data-en-aria-label="Select a station"></select>
   <form role="search" id="find-station">
-    <input type="search" id="station-search" aria-label="搜索监测站编号" placeholder="搜索编号 RO01–RO29" autocomplete="off" maxlength="8" spellcheck="false">
-    <button type="submit">查找</button>
+    <input type="search" id="station-search" aria-label="搜索监测站编号" data-en-aria-label="Search by station code" placeholder="搜索编号 RO01–RO29" data-en-placeholder="Search RO01–RO29" autocomplete="off" maxlength="8" spellcheck="false">
+    <button type="submit" data-en="Find">查找</button>
     <span id="match-status" aria-live="polite"></span>
   </form>
 </div>
 <div class="monitor-bar">
-  <div id="modes" role="group" aria-label="定位模式">
-    <button data-mode="cont" aria-pressed="true">连续解</button>
-    <button data-mode="reset" aria-pressed="false">30 分钟重启</button>
-    <button data-mode="both" aria-pressed="false">双图对比</button>
+  <div id="modes" role="group" aria-label="定位模式" data-en-aria-label="Positioning mode">
+    <button data-mode="cont" aria-pressed="true" data-en="Continuous">连续解</button>
+    <button data-mode="reset" aria-pressed="false" data-en="30 min restart">30 分钟重启</button>
+    <button data-mode="both" aria-pressed="false" data-en="Compare">双图对比</button>
   </div>
   <div class="date-group">
-    <button id="latest" aria-pressed="true">最新</button>
+    <button id="latest" aria-pressed="true" data-en="Latest">最新</button>
     <label for="monitor-date">GPST</label>
     <div class="date-picker">
-      <button id="prev-day" aria-label="前一天" title="前一天"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10 12.5 16"/></svg></button>
-      <input type="date" id="monitor-date" min="2026-12-30" aria-label="选择监测日期（GPST）" required>
-      <button id="next-day" aria-label="后一天" title="后一天"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6"/></svg></button>
+      <button id="prev-day" aria-label="前一天" data-en-aria-label="Previous day" title="前一天" data-en-title="Previous day"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10 12.5 16"/></svg></button>
+      <input type="date" id="monitor-date" min="2026-12-30" aria-label="选择监测日期（GPST）" data-en-aria-label="Select date (GPST)" required>
+      <button id="next-day" aria-label="后一天" data-en-aria-label="Next day" title="后一天" data-en-title="Next day"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6"/></svg></button>
     </div>
     <span id="doy"></span>
-    <button id="refresh" title="刷新监测图" aria-label="刷新监测图"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 8A6.8 6.8 0 1 0 16 13M16.5 3v5h-5"/></svg><span class="refresh-text">刷新</span></button>
+    <button id="refresh" title="刷新监测图" data-en-title="Refresh plots" aria-label="刷新监测图" data-en-aria-label="Refresh plots"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 8A6.8 6.8 0 1 0 16 13M16.5 3v5h-5"/></svg><span class="refresh-text" data-en="Refresh">刷新</span></button>
   </div>
 </div>
 <div id="service-unavailable" role="status" hidden></div>
@@ -588,113 +617,113 @@ body:has(#viewer[open]){overflow:hidden}
   <figure>
     <figcaption class="plot-head">
       <strong class="plot-title"></strong>
-      <span class="source" role="status" aria-live="polite">正在读取监测图…</span>
+      <span class="source" role="status" aria-live="polite" data-en="Loading plot…">正在读取监测图…</span>
       <span class="plot-links" hidden>
-        <button class="zoom"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6.2"/><path d="m13 13 5 5M5.5 8.5h6M8.5 5.5v6"/></svg>放大</button>
-        <a class="download" rel="noreferrer noopener" target="_blank" referrerpolicy="no-referrer"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>打开原图</a>
+        <button class="zoom"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6.2"/><path d="m13 13 5 5M5.5 8.5h6M8.5 5.5v6"/></svg><span data-en="Zoom in">放大</span></button>
+        <a class="download" rel="noreferrer noopener" target="_blank" referrerpolicy="no-referrer"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg><span data-en="Open original">打开原图</span></a>
       </span>
     </figcaption>
-    <div class="waiting">正在读取监测图…</div>
+    <div class="waiting" data-en="Loading plot…">正在读取监测图…</div>
     <button class="image-open" hidden></button>
   </figure>
 </template>
 <div class="reading-note">
-  <b>读图说明</b>
+  <b data-en="Reading the plots">读图说明</b>
   <p id="service-note"></p>
-  <p>蓝点表示 PPP 浮点解。PPP-AR 固定成功时用红点表示，未固定时用紫色菱形表示。顶部色带显示 PPP-AR 的固定、浮点和无解时段。</p>
-  <p>水平和高程误差的收敛门限分别为 10 cm 和 20 cm，三角形表示误差超出纵轴范围。下图按颜色区分各系统及总用星数。两种解的用星数相同时合并显示，不同时用圆点表示 PPP、方点表示 PPP-AR。</p>
-  <p>散点每 10 秒取样一次，顶部色带和统计结果按 1 秒定位数据生成。图中时间采用 GPST（UTC + 18 秒）。</p>
-  <p id="global-contact" hidden>Global SSR 是本地自主研发的全球实时增强数据流。如需接收，请发邮件至 <a href="mailto:rts_request_info@163.com?subject=Global%20SSR%20%E6%8E%A5%E5%85%A5%E7%94%B3%E8%AF%B7">rts_request_info@163.com</a> 申请接入。</p>
+  <p data-en="Blue dots show float PPP solutions. Red dots mark fixed PPP-AR solutions and purple diamonds mark float PPP-AR solutions. The strip at the top shows when PPP-AR was fixed, float or unavailable.">蓝点表示 PPP 浮点解。PPP-AR 固定成功时用红点表示，未固定时用紫色菱形表示。顶部色带显示 PPP-AR 的固定、浮点和无解时段。</p>
+  <p data-en="The convergence thresholds are 10 cm horizontally and 20 cm vertically. Triangles mark errors beyond the vertical scale. The lower panel shows satellite counts by constellation and in total. Matching counts share a marker. When counts differ, circles indicate PPP and squares indicate PPP-AR.">水平和高程误差的收敛门限分别为 10 cm 和 20 cm，三角形表示误差超出纵轴范围。下图按颜色区分各系统及总用星数。两种解的用星数相同时合并显示，不同时用圆点表示 PPP、方点表示 PPP-AR。</p>
+  <p data-en="The plots show one point every 10 seconds. The status strip and statistics use 1-second solutions. All times in the plots are in GPST (UTC + 18 seconds).">散点每 10 秒取样一次，顶部色带和统计结果按 1 秒定位数据生成。图中时间采用 GPST（UTC + 18 秒）。</p>
+  <p id="global-contact" hidden><span data-en="Global SSR is a global real-time augmentation stream developed by our team. To request access, email ">Global SSR 是本地自主研发的全球实时增强数据流。如需接收，请发邮件至 </span><a data-en-href="mailto:rts_request_info@163.com?subject=Global%20SSR%20access%20request" href="mailto:rts_request_info@163.com?subject=Global%20SSR%20%E6%8E%A5%E5%85%A5%E7%94%B3%E8%AF%B7">rts_request_info@163.com</a><span data-en="."> 申请接入。</span></p>
 </div>
 <dialog id="viewer" aria-labelledby="viewer-title">
   <div class="viewer-head">
     <b id="viewer-title"></b>
     <div class="viewer-tools">
-      <button id="scale-down" aria-label="缩小">−</button>
-      <button id="scale-up" aria-label="放大">＋</button>
-      <button id="scale-fit">适应窗口</button>
-      <button id="close-viewer">关闭</button>
+      <button id="scale-down" aria-label="缩小" data-en-aria-label="Zoom out">−</button>
+      <button id="scale-up" aria-label="放大" data-en-aria-label="Zoom in">＋</button>
+      <button id="scale-fit" data-en="Fit to window">适应窗口</button>
+      <button id="close-viewer" data-en="Close">关闭</button>
     </div>
   </div>
   <div id="viewer-scroll"><img id="viewer-image" referrerpolicy="no-referrer" alt=""></div>
 </dialog>
 </section>
 <section id="help" hidden>
-<h1>使用说明<small>User Guide</small></h1>
-<h2>BAH-ENH 定位接入</h2>
-<p class="guide-main"><strong>使用配套的 BAH-ENH 轨道和钟差时，按信号直接应用码偏差（CBIAS）和相位偏差（PBIAS）即可，无需再做卫星天线相位中心偏移（PCO）改正。</strong></p>
-<p>BAH-ENH 轨道已参考到卫星天线相位中心（APC）。各频点相对于轨道参考点的 PCO 差异已按中国区域的卫星观测几何计入偏差产品。请保留接收机天线改正、相位缠绕等常规模型。</p>
-<table aria-label="不同定位模式的偏差配置">
-<thead><tr><th scope="col">定位模式</th><th scope="col">伪距观测</th><th scope="col">载波相位观测</th></tr></thead>
+<h1><span data-en="User Guide">使用说明</span><small>User Guide</small></h1>
+<h2 data-en="Positioning with BAH-ENH">BAH-ENH 定位接入</h2>
+<p class="guide-main"><strong data-en="When using matching BAH-ENH orbits and clocks, apply the code bias (CBIAS) and phase bias (PBIAS) directly for each signal. Do not apply an additional satellite antenna phase center offset (PCO) correction.">使用配套的 BAH-ENH 轨道和钟差时，按信号直接应用码偏差（CBIAS）和相位偏差（PBIAS）即可，无需再做卫星天线相位中心偏移（PCO）改正。</strong></p>
+<p data-en="BAH-ENH orbits refer to the satellite antenna phase center (APC). The bias products already account for frequency-dependent PCO differences relative to this reference point using observation geometry over China. Keep standard models such as receiver antenna corrections and phase wind-up.">BAH-ENH 轨道已参考到卫星天线相位中心（APC）。各频点相对于轨道参考点的 PCO 差异已按中国区域的卫星观测几何计入偏差产品。请保留接收机天线改正、相位缠绕等常规模型。</p>
+<table aria-label="不同定位模式的偏差配置" data-en-aria-label="Bias settings by positioning mode">
+<thead><tr><th scope="col" data-en="Positioning mode">定位模式</th><th scope="col" data-en="Pseudorange">伪距观测</th><th scope="col" data-en="Carrier phase">载波相位观测</th></tr></thead>
 <tbody>
-<tr><th scope="row">PPP 浮点解</th><td data-label="伪距">应用 CBIAS</td><td data-label="相位">PPP 浮点解不使用相位偏差，模糊度按浮点数估计。</td></tr>
-<tr><th scope="row">PPP-AR</th><td data-label="伪距">应用 CBIAS</td><td data-label="相位">应使用相应信号的相位偏差，再进行模糊度固定。</td></tr>
+<tr><th scope="row" data-en="Float PPP">PPP 浮点解</th><td data-label="伪距" data-en-data-label="Code" data-en="Apply CBIAS">应用 CBIAS</td><td data-label="相位" data-en-data-label="Phase" data-en="Estimate ambiguities as real numbers without applying phase biases.">PPP 浮点解不使用相位偏差，模糊度按浮点数估计。</td></tr>
+<tr><th scope="row">PPP-AR</th><td data-label="伪距" data-en-data-label="Code" data-en="Apply CBIAS">应用 CBIAS</td><td data-label="相位" data-en-data-label="Phase" data-en="Apply the corresponding phase bias for each signal before fixing ambiguities.">应使用相应信号的相位偏差，再进行模糊度固定。</td></tr>
 </tbody></table>
-<h2>如何使用 BIA 文件</h2>
-<p>按卫星、观测码和历元选取有效的单观测值偏差（OSB）。以 GPS L1 为例，<code>C1C</code> 对应伪距，<code>L1C</code> 对应载波相位。两项应分别读取，不能互相代用。</p>
-<p>BAH 的 Bias-SINEX 文件以纳秒（ns）记录偏差。将相位观测值从周换算为米后，按下式从观测值中减去对应的偏差。</p>
-<div class="guide-math" aria-label="偏差改正公式">
-<div>伪距　<i>P</i><sub>改</sub> = <i>P</i> − 0.299792458 × CBIAS</div>
-<div>相位　<i>L</i><sub>改</sub> = <i>λΦ</i> − 0.299792458 × PBIAS</div>
+<h2 data-en="Using BIA Files">如何使用 BIA 文件</h2>
+<p><span data-en="Select the observable-specific bias (OSB) valid for each satellite, observation code and epoch. For GPS L1, ">按卫星、观测码和历元选取有效的单观测值偏差（OSB）。以 GPS L1 为例，</span><code>C1C</code><span data-en=" denotes pseudorange and "> 对应伪距，</span><code>L1C</code><span data-en=" denotes carrier phase. Read the two biases separately. They are not interchangeable."> 对应载波相位。两项应分别读取，不能互相代用。</span></p>
+<p data-en="BAH Bias-SINEX files express biases in nanoseconds (ns). Convert carrier phase from cycles to meters and subtract the corresponding bias from each observation as shown below.">BAH 的 Bias-SINEX 文件以纳秒（ns）记录偏差。将相位观测值从周换算为米后，按下式从观测值中减去对应的偏差。</p>
+<div class="guide-math" aria-label="偏差改正公式" data-en-aria-label="Bias correction equations">
+<div><span data-en="Code ">伪距　</span><i>P</i><sub data-en="corr">改</sub> = <i>P</i> − 0.299792458 × CBIAS</div>
+<div><span data-en="Phase ">相位　</span><i>L</i><sub data-en="corr">改</sub> = <i>λΦ</i> − 0.299792458 × PBIAS</div>
 </div>
-<p class="guide-note"><i>P</i> 为伪距（米），<i>Φ</i> 为相位（周），<i>λ</i> 为波长（米/周）。结果均为米。</p>
-<p><strong>PPP-AR 相位偏差处理</strong>　若缺少相位偏差改正数，请丢弃对应的相位观测值。若相邻历元间的相位偏差变化量超过 0.5 周，或连续 300 秒未收到相位偏差，请重置该卫星相应频点的模糊度。</p>
+<p class="guide-note"><i>P</i><span data-en=" is pseudorange in meters, "> 为伪距（米），</span><i>Φ</i><span data-en=" is carrier phase in cycles and "> 为相位（周），</span><i>λ</i><span data-en=" is wavelength in meters per cycle. Both results are in meters."> 为波长（米/周）。结果均为米。</span></p>
+<p><strong data-en="Phase biases for PPP-AR">PPP-AR 相位偏差处理</strong><span data-en=" Discard the carrier phase observation if its phase bias is missing. Reset the ambiguity for that satellite and frequency if the phase bias changes by more than 0.5 cycles between consecutive epochs or if no phase bias arrives for 300 consecutive seconds.">　若缺少相位偏差改正数，请丢弃对应的相位观测值。若相邻历元间的相位偏差变化量超过 0.5 周，或连续 300 秒未收到相位偏差，请重置该卫星相应频点的模糊度。</span></p>
 <details class="guide-extra">
-<summary>查看 GPS G01 的改正算例</summary>
-<p>2026 年 12 月 30 日 00:00:00 GPST，G01 的 <code>C1C</code> 偏差约为 −3.518642 ns，<code>L1C</code> 偏差约为 +0.199402 ns。按上式，伪距加 1.0549 米，以米表示的相位减 0.0598 米。这里不再叠加卫星 PCO 项。</p>
+<summary data-en="Show a worked example for GPS G01">查看 GPS G01 的改正算例</summary>
+<p><span data-en="At 00:00:00 GPST on 30 December 2026, the G01 ">2026 年 12 月 30 日 00:00:00 GPST，G01 的 </span><code>C1C</code><span data-en=" bias was approximately −3.518642 ns and the "> 偏差约为 −3.518642 ns，</span><code>L1C</code><span data-en=" bias was approximately +0.199402 ns. Add 1.0549 m to the pseudorange and subtract 0.0598 m from the carrier phase expressed in meters. Do not add a satellite PCO term."> 偏差约为 +0.199402 ns。按上式，伪距加 1.0549 米，以米表示的相位减 0.0598 米。这里不再叠加卫星 PCO 项。</span></p>
 </details>
-<p><strong>实时 IGS SSR 接入</strong>　请按解码器输出的单位和符号应用改正数。以上减法和纳秒换算仅用于 BAH 的 BIA 文件。实时流与文件中的同一项偏差只应用一次。</p>
-<h2>卫星 PCO 如何计入偏差</h2>
-<p>增强轨道为每颗卫星选定一个参考 APC。不同频点的相位中心与该点之间存在位移。服务端将这段位移投影到区域内可见网格点指向卫星的视线上，取平均值作为该频点的距离改正量。</p>
-<table aria-label="增强轨道的卫星天线参考点">
-<thead><tr><th scope="col">卫星系统</th><th scope="col">轨道参考点</th><th scope="col">SP3 文件头 REFPOINT</th></tr></thead>
+<p><strong data-en="Real-time IGS SSR">实时 IGS SSR 接入</strong><span data-en=" Follow the units and sign conventions of your decoder. The subtraction and nanosecond conversion above apply only to BAH BIA files. Apply a given bias only once, even if it is available in both the stream and the files.">　请按解码器输出的单位和符号应用改正数。以上减法和纳秒换算仅用于 BAH 的 BIA 文件。实时流与文件中的同一项偏差只应用一次。</span></p>
+<h2 data-en="How Satellite PCOs Enter the Biases">卫星 PCO 如何计入偏差</h2>
+<p data-en="The enhanced orbit uses one reference APC for each satellite. For each frequency, the server projects the displacement from that reference to the signal phase center onto the lines of sight from grid points where the satellite is visible. The mean projection gives the range correction for that frequency.">增强轨道为每颗卫星选定一个参考 APC。不同频点的相位中心与该点之间存在位移。服务端将这段位移投影到区域内可见网格点指向卫星的视线上，取平均值作为该频点的距离改正量。</p>
+<table aria-label="增强轨道的卫星天线参考点" data-en-aria-label="Satellite antenna reference points for enhanced orbits">
+<thead><tr><th scope="col" data-en="Constellation">卫星系统</th><th scope="col" data-en="Orbit reference point">轨道参考点</th><th scope="col" data-en="REFPOINT in SP3 header">SP3 文件头 REFPOINT</th></tr></thead>
 <tbody>
-<tr><th scope="row">GPS</th><td>L1 / L2 无电离层组合 APC</td><td><code>G:L1_L2_APC_ITRF</code></td></tr>
-<tr><th scope="row">Galileo</th><td>E1 / E5b 无电离层组合 APC</td><td><code>E:E1_E5b_APC_ITRF</code></td></tr>
-<tr><th scope="row">北斗</th><td>B3 单频 APC</td><td><code>C:B3_APC_ITRF</code></td></tr>
+<tr><th scope="row">GPS</th><td data-en="L1 / L2 ionosphere-free APC">L1 / L2 无电离层组合 APC</td><td><code>G:L1_L2_APC_ITRF</code></td></tr>
+<tr><th scope="row">Galileo</th><td data-en="E1 / E5b ionosphere-free APC">E1 / E5b 无电离层组合 APC</td><td><code>E:E1_E5b_APC_ITRF</code></td></tr>
+<tr><th scope="row" data-en="BeiDou">北斗</th><td data-en="B3 single-frequency APC">B3 单频 APC</td><td><code>C:B3_APC_ITRF</code></td></tr>
 </tbody></table>
 <details class="guide-extra">
-<summary>展开服务端投影公式与符号约定</summary>
-<p>对同一颗卫星、同一历元，先用卫星姿态把各频点的 PCO 向量转到地固坐标系。设 <b>p</b><sub>i</sub> 是频点 <i>i</i> 的 PCO，<b>p</b><sub>ref</sub> 是参考 APC 相对卫星质心的偏移，<b>ū</b> 是可见网格点指向卫星的单位视线向量的算术平均值。</p>
+<summary data-en="Show the projection equations and sign convention">展开服务端投影公式与符号约定</summary>
+<p><span data-en="For each satellite and epoch, use the satellite attitude to rotate the PCO vectors into an Earth-fixed frame. Here ">对同一颗卫星、同一历元，先用卫星姿态把各频点的 PCO 向量转到地固坐标系。设 </span><b>p</b><sub>i</sub><span data-en=" is the PCO at frequency "> 是频点 </span><i>i</i><span data-en=", "> 的 PCO，</span><b>p</b><sub>ref</sub><span data-en=" is the offset of the reference APC from the satellite center of mass and "> 是参考 APC 相对卫星质心的偏移，</span><b>ū</b><span data-en=" is the arithmetic mean of the unit vectors pointing from the visible grid points to the satellite."> 是可见网格点指向卫星的单位视线向量的算术平均值。</span></p>
 <div class="guide-math">
 <div>Δ<i>ρ</i><sub>i</sub> = <b>ū</b> · (<b>p</b><sub>i</sub> − <b>p</b><sub>ref</sub>)</div>
-<div>CBIAS<sub>i, APC</sub> = CBIAS<sub>i, 原</sub> + Δ<i>ρ</i><sub>i</sub></div>
-<div>PBIAS<sub>i, APC</sub> = PBIAS<sub>i, 原</sub> + Δ<i>ρ</i><sub>i</sub></div>
+<div>CBIAS<sub>i, APC</sub> = CBIAS<sub data-en="i, orig">i, 原</sub> + Δ<i>ρ</i><sub>i</sub></div>
+<div>PBIAS<sub>i, APC</sub> = PBIAS<sub data-en="i, orig">i, 原</sub> + Δ<i>ρ</i><sub>i</sub></div>
 </div>
-<p>这里的偏差和投影量均以米表示，采用 BIA 的偏差定义。服务端将同一频点的投影量分别加到码偏差和相位偏差中，再换算为纳秒写入 BIA。该投影是区域平均值，各用户的实际视线方向会有差异。</p>
+<p data-en="Biases and projections are in meters and follow the BIA sign convention. The server adds the same projection to the code and phase biases for each frequency, then converts the results to nanoseconds for the BIA file. The projection is a regional mean, so individual lines of sight may differ.">这里的偏差和投影量均以米表示，采用 BIA 的偏差定义。服务端将同一频点的投影量分别加到码偏差和相位偏差中，再换算为纳秒写入 BIA。该投影是区域平均值，各用户的实际视线方向会有差异。</p>
 </details>
-<h2>原始产品与文件格式</h2>
-<p><strong>BAH-RAW</strong> 保留各来源的轨道参考点，BIA 仅含原始码偏差，未计入上述区域 PCO 投影。处理 RAW 时请依据对应 SP3 文件头中的 <code>REFPOINT</code> 设置卫星天线模型，勿直接套用增强产品的配置。</p>
+<h2 data-en="Raw Products and File Formats">原始产品与文件格式</h2>
+<p><strong>BAH-RAW</strong><span data-en=" preserves the orbit reference point of each source. Its BIA files contain only the original code biases, without the regional PCO projection. Configure the satellite antenna model using the "> 保留各来源的轨道参考点，BIA 仅含原始码偏差，未计入上述区域 PCO 投影。处理 RAW 时请依据对应 SP3 文件头中的 </span><code>REFPOINT</code><span data-en=" field in the corresponding SP3 header. Do not reuse the enhanced product settings."> 设置卫星天线模型，勿直接套用增强产品的配置。</span></p>
 <ul>
-<li>SP3 与 CLK 分别提供卫星轨道和钟差，采样间隔为 5 秒。请使用同一来源、同一批次的轨道、钟差和 BIA 文件。</li>
-<li>BIN 目录中的 B2B 和 HAS 电文采用 PPP1 封装。CNAV1 文件为去重后的 178 字节载荷序列，不能按 PPP1 录包读取。</li>
-<li>NAV 目录包含混合广播星历和 CNAV1 兼容文件。原始二进制电文未提供 CNAV1 的卫星健康状态，因此解码后的 <code>Health=0</code> 为兼容占位值，不能据此判断卫星健康状态，仅供科研和事后处理。</li>
+<li data-en="SP3 and CLK files provide satellite orbits and clocks at 5-second intervals. Use orbit, clock and BIA files from the same source and release.">SP3 与 CLK 分别提供卫星轨道和钟差，采样间隔为 5 秒。请使用同一来源、同一批次的轨道、钟差和 BIA 文件。</li>
+<li data-en="The BIN directory contains B2B and HAS recordings in PPP1 format. CNAV1 files contain a sequence of deduplicated 178-byte payloads and require a separate reader.">BIN 目录中的 B2B 和 HAS 电文采用 PPP1 封装。CNAV1 文件为去重后的 178 字节载荷序列，不能按 PPP1 录包读取。</li>
+<li><span data-en="The NAV directory contains mixed broadcast ephemerides and CNAV1 compatibility files. Raw CNAV1 messages lack satellite health information. The decoded ">NAV 目录包含混合广播星历和 CNAV1 兼容文件。原始二进制电文未提供 CNAV1 的卫星健康状态，因此解码后的 </span><code>Health=0</code><span data-en=" value is a placeholder for compatibility and cannot establish satellite health. Use these files only for research and post-processing."> 为兼容占位值，不能据此判断卫星健康状态，仅供科研和事后处理。</span></li>
 </ul>
-<div class="links"><a href="#products">查看 FTP 目录与更新时段 →</a><a href="#monitor">性能监测 →</a></div>
+<div class="links"><a href="#products" data-en="FTP directories and update schedule →">查看 FTP 目录与更新时段 →</a><a href="#monitor" data-en="Monitoring →">性能监测 →</a></div>
 </section>
 </main>
 <dialog id="stream-request" aria-labelledby="request-title" aria-describedby="request-note">
-  <h2 id="request-title">申请接入 BAH-ENH 实时数据流</h2>
-  <p id="request-note">仅在本页生成邮件草稿，不会提交或保存个人信息。请在自己的邮箱中发送申请。</p>
+  <h2 id="request-title" data-en="Request access to the BAH-ENH real-time stream">申请接入 BAH-ENH 实时数据流</h2>
+  <p id="request-note" data-en="This page creates a draft locally. It does not submit or save your personal information. Send the request from your own email account.">仅在本页生成邮件草稿，不会提交或保存个人信息。请在自己的邮箱中发送申请。</p>
   <form method="dialog" autocomplete="off">
     <div id="request-fields">
-      <label for="request-name">姓名</label>
-      <input id="request-name" type="text" maxlength="60" required pattern=".*\S.*" title="请填写姓名" autofocus>
-      <label for="request-email">邮箱</label>
+      <label for="request-name" data-en="Name">姓名</label>
+      <input id="request-name" type="text" maxlength="60" required pattern=".*\S.*" title="请填写姓名" data-en-title="Enter your name" autofocus>
+      <label for="request-email" data-en="Email">邮箱</label>
       <input id="request-email" type="email" maxlength="254" required>
-      <label for="request-org">机构</label>
-      <input id="request-org" type="text" maxlength="150" required pattern=".*\S.*" title="请填写机构">
+      <label for="request-org" data-en="Organization">机构</label>
+      <input id="request-org" type="text" maxlength="150" required pattern=".*\S.*" title="请填写机构" data-en-title="Enter your organization">
     </div>
     <div id="request-result" hidden>
-      <label for="request-draft">邮件草稿</label>
+      <label for="request-draft" data-en="Email draft">邮件草稿</label>
       <textarea id="request-draft" rows="10" readonly></textarea>
-      <p>复制草稿，将收件人、主题和正文分别粘贴到邮件中。</p>
+      <p data-en="Copy the recipient, subject and body into the corresponding fields in your email app.">复制草稿，将收件人、主题和正文分别粘贴到邮件中。</p>
     </div>
     <div class="actions">
-      <button type="button" id="request-close">关闭</button>
-      <button type="button" id="request-back" hidden>返回修改</button>
-      <button type="submit" class="primary" id="request-create">生成邮件草稿</button>
-      <button type="button" class="primary" id="request-select" hidden>全选草稿</button>
+      <button type="button" id="request-close" data-en="Close">关闭</button>
+      <button type="button" id="request-back" hidden data-en="Edit">返回修改</button>
+      <button type="submit" class="primary" id="request-create" data-en="Create draft">生成邮件草稿</button>
+      <button type="button" class="primary" id="request-select" hidden data-en="Select all">全选草稿</button>
     </div>
   </form>
 </dialog>
@@ -729,17 +758,17 @@ body:has(#viewer[open]){overflow:hidden}
     if (!form.reportValidity() || values.some(v => !v)) return;
     const [name, email, org] = values;
     draft.value = [
-      '收件人：rts_request_info@163.com',
-      '主题：申请接入 BAH-ENH 实时数据流',
+      tr('收件人：rts_request_info@163.com','To: rts_request_info@163.com'),
+      tr('主题：申请接入 BAH-ENH 实时数据流','Subject: Request for access to the BAH-ENH real-time stream'),
       '',
-      '您好！',
+      tr('您好！','Dear BAH team,'),
       '',
-      '我希望申请接入 BAH-ENH 实时增强产品数据流。',
-      '姓名：' + name,
-      '邮箱：' + email,
-      '机构：' + org,
+      tr('我希望申请接入 BAH-ENH 实时增强产品数据流。','I would like to request access to the BAH-ENH real-time augmentation stream.'),
+      tr('姓名：','Name: ') + name,
+      tr('邮箱：','Email: ') + email,
+      tr('机构：','Organization: ') + org,
       '',
-      '请将接入点和使用说明发送至上述邮箱。谢谢！'
+      tr('请将接入点和使用说明发送至上述邮箱。谢谢！','Please send the connection details and instructions to the email address above. Thank you.')
     ].join('\n');
     preview(true);
     selectDraft();
@@ -755,14 +784,42 @@ body:has(#viewer[open]){overflow:hidden}
   window.addEventListener('pagehide', () => { if (dialog.open) dialog.close(); clear(); });
 })();
 </script>
-</div><footer><b>BAH 产品服务</b><a href="#help">使用说明</a></footer>
+</div><footer><b data-en="BAH Product Services">BAH 产品服务</b><a href="#help" data-en="User Guide">使用说明</a></footer>
 <script>
 const domestic='RO01 RO02 RO03 RO04 RO05 RO06 RO07 RO08 RO09 RO10 RO11 RO12 RO13 RO14 RO15 RO16 RO17 RO18 RO19 RO20 RO21 RO22 RO23 RO24 RO25 RO26 RO27 RO28 RO29'.split(' ');
 const byId=id=>document.getElementById(id);
+
+// Keep the original Chinese labels and translate only text and attributes.
+// The plot template lives in its own document fragment.
+const languageButton=byId('language-toggle');
+let english=false;
+try{english=localStorage.getItem('bah.language')==='en'}catch{}
+const tr=(zh,en)=>english?en:zh;
+const labels=[];
+for(const root of [document,byId('plot-template').content]){
+  for(const el of root.querySelectorAll('[data-en]')){
+    const zh=el.textContent;
+    labels.push(()=>{el.textContent=tr(zh,el.dataset.en)});
+  }
+  for(const attr of ['aria-label','title','placeholder','data-label','href']){
+    for(const el of root.querySelectorAll('[data-en-'+attr+']')){
+      const zh=el.getAttribute(attr), en=el.getAttribute('data-en-'+attr);
+      labels.push(()=>el.setAttribute(attr,tr(zh,en)));
+    }
+  }
+}
+function translatePage(){
+  document.documentElement.lang=tr('zh-CN','en');
+  languageButton.lang=tr('en','zh-CN');
+  languageButton.textContent=tr('English','中文');
+  for(const translate of labels)translate();
+}
+translatePage();
+
 const monitor=byId('monitor'), picker=byId('monitor-date'), grid=byId('station-grid');
 const firstDay=picker.min, menu=byId('station-select'), plots=byId('panels');
 const viewer=byId('viewer'), large=byId('viewer-image'), frame=byId('viewer-scroll');
-const names={cont:'连续解',reset:'30 分钟重启'};
+const names={get cont(){return tr('连续解','Continuous')},get reset(){return tr('30 分钟重启','30 min restart')}};
 const dayMS=86400000;
 const iso=t=>new Date(t).toISOString().slice(0,10);
 const today=()=>iso(Date.now()+18000);
@@ -824,7 +881,7 @@ function netPlot(){
   box.classList.toggle('world',world);
   byId('pending-legend').hidden=!world||!pendingCount;
   byId('igs-credit').hidden=!world;
-  byId('net-hint').textContent=world?'选择站点查看接入状态，可切换至中国区域选站。':'选择监测站查看定位序列。';
+  byId('net-hint').textContent=world?tr('选择站点查看接入状态，可切换至中国区域选站。','Select a station or switch to the China map for a closer view.'):tr('选择监测站查看定位序列。','Select a station to view its time series.');
   const w=svg.clientWidth,h=svg.clientHeight;
   if(!w||!h)return;
   svg.replaceChildren();tip.hidden=true;
@@ -900,7 +957,7 @@ function netPlot(){
     const rx=callout?pitch/2-2:dx,ry=callout?12:dy;
     if(!world||showLabel)reserve(X,Y,rx,ry);
     const pinClass=igs?'pin overseas '+(pending?'pending':'live')+(showLabel?' show-label':' crowded')+(callout?' callout':''):score>=100?'pin crowded':'pin';
-    const g=draw('g',{class:pinClass,role:'button',tabindex:0,'data-station':k,'aria-label':'选择监测站 '+k+(pending?'，待接入':'')});
+    const g=draw('g',{class:pinClass,role:'button',tabindex:0,'data-station':k,'aria-label':tr('选择监测站 ','Select station ')+k+(pending?tr('，待接入',', pending'):'')});
     if(world||Math.abs(X-a)>dx+15||Math.abs(Y-b)>dy+14)draw('line',{x1:a,y1:b,x2:X,y2:Y,stroke:pending?'#ba8047':'#7398aa','stroke-width':1},g);
     draw('circle',{cx:a,cy:b,r:igs?8:world?(small?4:5):small?11:14,fill:'transparent'},g);
     draw('circle',{class:'ring',cx:a,cy:b,r:igs?9:world?(small?5:8):small?8:10,fill:'#008475', 'fill-opacity':.1,stroke:'#008475','stroke-width':1.5},g);
@@ -924,7 +981,7 @@ function netPlot(){
     g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(k)}};
     g.onfocus=g.onpointerenter=e=>{
       if(e.pointerType==='touch')return;
-      tip.textContent=k+(pending?' · IGS 待接入':k===site?' · 当前站':' · 查看定位序列');tip.hidden=false;
+      tip.textContent=k+(pending?tr(' · IGS 待接入',' · IGS station pending'):k===site?tr(' · 当前站',' · Selected'):tr(' · 查看定位序列',' · View time series'));tip.hidden=false;
       tip.style.left=Math.min(w-tip.offsetWidth-4,Math.max(4,a-tip.offsetWidth/2))+'px';
       tip.style.top=(b>58?b-51:b+15)+'px';
     };
@@ -934,7 +991,7 @@ function netPlot(){
 }
 fold.onclick=()=>{
   netBody.hidden=!netBody.hidden;
-  fold.textContent=netBody.hidden?'展开站网':'收起站网';
+  fold.textContent=netBody.hidden?tr('展开站网','Show map'):tr('收起站网','Hide map');
   fold.setAttribute('aria-expanded',String(!netBody.hidden));
   if(!netBody.hidden)netPlot();
 };
@@ -950,12 +1007,13 @@ function restoreStations(){
   for(const button of grid.children)button.hidden=false;
   matchStatus.textContent='';
 }
-search.oninput=()=>{
+function filterStations(selectMatch){
   const matches=searchMatches();
   for(const button of grid.children)button.hidden=!matches.includes(button.dataset.site);
-  matchStatus.textContent=!search.value?'':matches.length?matches.length+' 站':'未找到';
-  if(matches.length===1)setStation(matches[0]);
-};
+  matchStatus.textContent=!search.value?'':matches.length?matches.length+tr(' 站',matches.length===1?' site':' sites'):tr('未找到','No match');
+  if(selectMatch&&matches.length===1)setStation(matches[0]);
+}
+search.oninput=()=>filterStations(true);
 byId('find-station').onsubmit=e=>{
   e.preventDefault();
   const text=search.value.trim().toUpperCase();
@@ -965,7 +1023,7 @@ byId('find-station').onsubmit=e=>{
     setStation(code);
     search.value='';
     restoreStations();
-  }else matchStatus.textContent='未找到';
+  }else matchStatus.textContent=tr('未找到','No match');
 };
 function setStation(value){
   if(!searchMatches().includes(value)){
@@ -981,10 +1039,10 @@ function setStation(value){
 }
 function buildStations(){
  grid.replaceChildren();menu.replaceChildren();
- document.querySelector('#stations h3 span').textContent=sites.length+' 站';
+ document.querySelector('#stations h3 span').textContent=sites.length+tr(' 站',' sites');
  document.querySelector('#net .net-stats').textContent=service==='global'?
-    (domestic.length+activeIGS.size)+' 站已接入'+(pendingCount?' · '+pendingCount+' 站待接入':''):sites.length+' 个监测站';
- search.placeholder=service==='global'?'输入编号或 IGS 站码':'搜索编号 RO01–RO29';
+    (domestic.length+activeIGS.size)+tr(' 站已接入',' active stations')+(pendingCount?' · '+pendingCount+tr(' 站待接入',' pending'):''):sites.length+tr(' 个监测站',' stations');
+ search.placeholder=service==='global'?tr('输入编号或 IGS 站码','Station code or ID'):tr('搜索编号 RO01–RO29','Search RO01–RO29');
  search.value='';
  matchStatus.textContent='';
  for(const name of sites){
@@ -993,13 +1051,13 @@ function buildStations(){
   button.dataset.site=name;
   if(pendingSite(name)){
     button.className='pending';
-    button.title=name+' · IGS 待接入';
+    button.title=name+tr(' · IGS 待接入',' · IGS station pending');
     button.setAttribute('aria-label',button.title);
   }
   if(name===Object.keys(globalStations)[0])button.dataset.groupStart='true';
   button.onclick=()=>setStation(name);
   grid.append(button);
-  menu.add(new Option(name+(pendingSite(name)?' · 待接入':''),name));
+  menu.add(new Option(name+(pendingSite(name)?tr(' · 待接入',' · Pending'):''),name));
 }
 }
 menu.onchange=()=>setStation(menu.value);
@@ -1021,9 +1079,9 @@ function chooseService(next){
   byId('service-title').textContent=active.name;
   byId('global-contact').hidden=next!=='global';
   byId('service-note').textContent=next==='global'
-    ? '全球监测使用同一套 Global SSR 产品，对比 PPP 浮点解与 PPP-AR 定位结果。两种解均使用轨道、钟差和码偏差，PPP-AR 另用相位偏差进行模糊度固定。轨道参考点为卫星质心（CoM）。'
-    : '区域监测采用 BAH-ENH 产品。GPS 和北斗三号的改正数来自 PPP-B2b，Galileo 的改正数来自 Galileo HAS。PPP 浮点解使用轨道（APC）、钟差和码偏差，PPP-AR 在此基础上使用相位偏差进行模糊度固定。';
-  document.title=active.name+' 定位性能监测 · BAH 产品服务';
+    ? tr('全球监测使用同一套 Global SSR 产品，对比 PPP 浮点解与 PPP-AR 定位结果。两种解均使用轨道、钟差和码偏差，PPP-AR 另用相位偏差进行模糊度固定。轨道参考点为卫星质心（CoM）。','Global monitoring compares float PPP and PPP-AR using the same Global SSR products. Both use orbits, clocks and code biases. PPP-AR also uses phase biases to fix ambiguities. Orbits refer to the satellite center of mass (CoM).')
+    : tr('区域监测采用 BAH-ENH 产品。GPS 和北斗三号的改正数来自 PPP-B2b，Galileo 的改正数来自 Galileo HAS。PPP 浮点解使用轨道（APC）、钟差和码偏差，PPP-AR 在此基础上使用相位偏差进行模糊度固定。','Regional monitoring uses BAH-ENH products derived from PPP-B2b corrections for GPS and BeiDou-3 and Galileo HAS corrections for Galileo. Float PPP uses orbits referenced to the antenna phase center (APC), clocks and code biases. PPP-AR also uses phase biases to fix ambiguities.');
+  document.title=active.name+tr(' 定位性能监测 · BAH 产品服务',' Positioning Performance · BAH Product Services');
   for(const b of byId('service-switch').children)b.setAttribute('aria-pressed',String(b.dataset.service===next));
   byId('map-switch').hidden=next!=='global';
   switchView(globalView);
@@ -1064,21 +1122,21 @@ function addPlot(kind,station,date,live,version){
   figure.dataset.mode=kind;
   figure.dataset.site=station;
   figure.querySelector('.plot-title').textContent=names[kind];
-  opener.setAttribute('aria-label','放大查看 '+title);
+  opener.setAttribute('aria-label',tr('放大查看 ','Enlarge ')+title);
   plots.append(figure);
   const current=()=>version===batch&&figure.isConnected;
   function failed(){
     if(!current())return;
     source.className='source failed';
-    source.textContent=live?'最新图暂不可用':'日图暂不可用';
-    waiting.textContent=live?'未能读取该站最新图，请稍后刷新。':date+'（GPST）的日图尚未发布或暂时无法读取，请稍后刷新。';
+    source.textContent=live?tr('最新图暂不可用','Latest plot unavailable'):tr('日图暂不可用','Daily plot unavailable');
+    waiting.textContent=live?tr('未能读取该站最新图，请稍后刷新。','The latest plot for this station could not be loaded. Refresh the page later.'):date+tr('（GPST）的日图尚未发布或暂时无法读取，请稍后刷新。',' (GPST) is unpublished or temporarily unavailable. Try again later.');
   }
   function display(img){
     if(!current())return;
-    const label=live?'在线图片 · 北京时间 '+new Date().toLocaleTimeString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false})+' 读取 · 每 10 分钟更新':date+' GPST · 日图';
+    const label=live?tr('在线图片 · 北京时间 ','Loaded at ')+new Date().toLocaleTimeString(tr('zh-CN','en-GB'),{timeZone:'Asia/Shanghai',hour12:false})+tr(' 读取 · 每 10 分钟更新',' Beijing time · Updates every 10 min'):date+tr(' GPST · 日图',' GPST · Daily plot');
     source.className='source';
     source.textContent=label;
-    img.alt=title+'，'+label+'，PPP 与 PPP-AR 定位误差及用星数';
+    img.alt=title+tr('，',', ')+label+tr('，PPP 与 PPP-AR 定位误差及用星数',', PPP and PPP-AR positioning errors and satellite counts');
     img.className='plot-photo';
     opener.replaceChildren(img);
     opener.hidden=false;
@@ -1127,7 +1185,7 @@ function renderPlots(){
   picker.min=start;
   picker.max=now;
   picker.value=date;
-  byId('doy').textContent='年积日 '+doy(date);
+  byId('doy').textContent=tr('年积日 ','DOY ')+doy(date);
   byId('prev-day').disabled=date<=start;
   byId('next-day').disabled=date>=now;
   const notice=byId('service-unavailable');
@@ -1136,12 +1194,12 @@ function renderPlots(){
   document.querySelector('#monitor .reading-note').hidden=pending;
   if(pending){
     notice.hidden=false;
-    notice.textContent=site+' · IGS 站待接入，暂无 Global SSR 定位结果。请选择已接入的监测站查看定位序列。';
+    notice.textContent=site+tr(' · IGS 站待接入，暂无 Global SSR 定位结果。请选择已接入的监测站查看定位序列。',' · This IGS station is pending. Choose an active station to view Global SSR results.');
     auto=scheduleRefresh();
     return;
   }
   notice.hidden=date>=start;
-  notice.textContent=notice.hidden?'':products[service].name+' 自 '+start+'（GPST）起提供监测图。所选日期 '+date+' 暂无数据，请选择可用日期或点击“最新”。';
+  notice.textContent=notice.hidden?'':products[service].name+tr(' 自 ',' plots are available from ')+start+tr('（GPST）起提供监测图。所选日期 ',' (GPST). No data for ')+date+tr(' 暂无数据，请选择可用日期或点击“最新”。','. Select another date or choose Latest.');
   if(!notice.hidden){auto=scheduleRefresh();return}
   for(const kind of (mode==='both'?['cont','reset']:[mode]))addPlot(kind,site,date,!historical,version);
   auto=scheduleRefresh();
@@ -1170,6 +1228,19 @@ document.addEventListener('visibilitychange',()=>{
 });
 const pages = [...document.querySelectorAll('main > section')];
 const links = document.querySelectorAll('nav a');
+languageButton.addEventListener('click',()=>{
+  english=!english;
+  translatePage();
+  try{localStorage.setItem('bah.language',document.documentElement.lang)}catch{}
+  const query=search.value;
+  buildStations();
+  fold.textContent=netBody.hidden?tr('展开站网','Show map'):tr('收起站网','Hide map');
+  showPage();
+  if(query){
+    search.value=query;
+    filterStations(false);
+  }
+});
 function showPage() {
   const globalRoute=location.hash==='#monitor-global';
   const active = globalRoute?monitor:pages.find(page => '#' + page.id === location.hash) || document.getElementById('home');
@@ -1177,7 +1248,7 @@ function showPage() {
   for (const link of links) {
     if (link.hash === '#' + active.id) {
       link.setAttribute('aria-current', 'page');
-      document.title = link.textContent + ' · BAH 产品服务';
+      document.title = link.textContent + tr(' · BAH 产品服务',' · BAH Product Services');
     } else link.removeAttribute('aria-current');
   }
   if(active===monitor)chooseService(globalRoute?'global':'bah');
