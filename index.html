@@ -596,7 +596,7 @@ body:has(#viewer[open]){overflow:hidden}
     <button class="image-open" hidden></button>
   </figure>
 </template>
-<p class="reading-note"><b>读图说明</b>　<span id="global-contact" hidden>Global SSR 是本地自主研发的全球实时增强数据流。如需接收该数据流，请发送邮件至 <a href="mailto:rts_request@163.com?subject=Global%20SSR%20%E6%8E%A5%E5%85%A5%E7%94%B3%E8%AF%B7">rts_request@163.com</a> 申请接入。<br></span><span id="service-note"></span>　蓝点为 PPP 浮点解，红点为 PPP-AR 固定解，紫色菱形为 PPP-AR 浮点解。三角形表示误差超出纵轴范围。顶部色带按解算器状态 05 标记固定解。水平与高程的收敛门限分别为 10 cm 和 20 cm。散点按图示间隔抽样，另保留 PPP-AR 全部浮点历元和各解算弧段首点。状态和统计按 1 秒数据计算。下图分色显示总用星数及各系统用星数，两种解用星数相同时合并显示，不同时用圆点表示 PPP、方点表示 PPP-AR。日期及图内时间均采用 GPST（UTC + 18 秒），实际观测时段以图中标注为准。</p>
+<p class="reading-note"><b>读图说明</b>　<span id="global-contact" hidden>Global SSR 是本地自主研发的全球实时增强数据流。如需接收该数据流，请发送邮件至 <a href="mailto:rts_request_info@163.com?subject=Global%20SSR%20%E6%8E%A5%E5%85%A5%E7%94%B3%E8%AF%B7">rts_request_info@163.com</a> 申请接入。<br></span><span id="service-note"></span>　蓝点为 PPP 浮点解，红点为 PPP-AR 固定解，紫色菱形为 PPP-AR 浮点解。三角形表示误差超出纵轴范围。顶部色带按解算器状态 05 标记固定解。水平与高程的收敛门限分别为 10 cm 和 20 cm。散点按图示间隔抽样，另保留 PPP-AR 全部浮点历元和各解算弧段首点。状态和统计按 1 秒数据计算。下图分色显示总用星数及各系统用星数，两种解用星数相同时合并显示，不同时用圆点表示 PPP、方点表示 PPP-AR。日期及图内时间均采用 GPST（UTC + 18 秒），实际观测时段以图中标注为准。</p>
 <dialog id="viewer" aria-labelledby="viewer-title">
   <div class="viewer-head">
     <b id="viewer-title"></b>
@@ -720,7 +720,7 @@ body:has(#viewer[open]){overflow:hidden}
     if (!form.reportValidity() || values.some(v => !v)) return;
     const [name, email, org] = values;
     draft.value = [
-      '收件人：rts_request@163.com',
+      '收件人：rts_request_info@163.com',
       '主题：申请接入 BAH-ENH 实时数据流',
       '',
       '您好！',
