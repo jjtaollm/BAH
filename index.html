@@ -227,6 +227,8 @@ body.monitoring{width:100%;max-width:1340px}
 .waiting{display:grid;place-items:center;min-height:190px;color:#526c82;background:#fbfcfd;text-align:center;padding:20px}
 #monitor .reading-note{margin:14px 0 0;border-top:1px solid #c6d3df;padding-top:9px;font-size:14px;color:#465d72;line-height:1.85}
 .reading-note b{color:#24486e}
+#monitor .reading-note p{margin:4px 0 0;line-height:1.8}
+#monitor .reading-note [hidden]{display:none}
 #viewer{width:96vw;height:94vh;height:94dvh;max-width:1900px;max-height:96vh;padding:0;border:1px solid #b9cad9;background:white;color:#173b5f}
 #viewer[open]{display:flex;flex-direction:column}
 #viewer::backdrop{background:rgba(10,27,46,.75)}
@@ -596,7 +598,14 @@ body:has(#viewer[open]){overflow:hidden}
     <button class="image-open" hidden></button>
   </figure>
 </template>
-<p class="reading-note"><b>读图说明</b>　<span id="global-contact" hidden>Global SSR 是本地自主研发的全球实时增强数据流。如需接收该数据流，请发送邮件至 <a href="mailto:rts_request_info@163.com?subject=Global%20SSR%20%E6%8E%A5%E5%85%A5%E7%94%B3%E8%AF%B7">rts_request_info@163.com</a> 申请接入。<br></span><span id="service-note"></span>　蓝点为 PPP 浮点解，红点为 PPP-AR 固定解，紫色菱形为 PPP-AR 浮点解。三角形表示误差超出纵轴范围。顶部色带按解算器状态 05 标记固定解。水平与高程的收敛门限分别为 10 cm 和 20 cm。散点按图示间隔抽样，另保留 PPP-AR 全部浮点历元和各解算弧段首点。状态和统计按 1 秒数据计算。下图分色显示总用星数及各系统用星数，两种解用星数相同时合并显示，不同时用圆点表示 PPP、方点表示 PPP-AR。日期及图内时间均采用 GPST（UTC + 18 秒），实际观测时段以图中标注为准。</p>
+<div class="reading-note">
+  <b>读图说明</b>
+  <p id="service-note"></p>
+  <p>蓝点表示 PPP 浮点解。PPP-AR 固定成功时用红点表示，未固定时用紫色菱形表示。顶部色带显示 PPP-AR 的固定、浮点和无解时段。</p>
+  <p>水平和高程误差的收敛门限分别为 10 cm 和 20 cm，三角形表示误差超出纵轴范围。下图按颜色区分各系统及总用星数。两种解的用星数相同时合并显示，不同时用圆点表示 PPP、方点表示 PPP-AR。</p>
+  <p>散点每 10 秒取样一次，顶部色带和统计结果按 1 秒定位数据生成。图中时间采用 GPST（UTC + 18 秒）。</p>
+  <p id="global-contact" hidden>Global SSR 是本地自主研发的全球实时增强数据流。如需接收，请发邮件至 <a href="mailto:rts_request_info@163.com?subject=Global%20SSR%20%E6%8E%A5%E5%85%A5%E7%94%B3%E8%AF%B7">rts_request_info@163.com</a> 申请接入。</p>
+</div>
 <dialog id="viewer" aria-labelledby="viewer-title">
   <div class="viewer-head">
     <b id="viewer-title"></b>
@@ -1011,7 +1020,9 @@ function chooseService(next){
   monitor.dataset.service=next;
   byId('service-title').textContent=active.name;
   byId('global-contact').hidden=next!=='global';
-  byId('service-note').textContent=active.name+' 采用 '+active.datum+' 参考点轨道。';
+  byId('service-note').textContent=next==='global'
+    ? '全球监测使用同一套 Global SSR 产品，对比 PPP 浮点解与 PPP-AR 定位结果。两种解均使用轨道、钟差和码偏差，PPP-AR 另用相位偏差进行模糊度固定。轨道参考点为卫星质心（CoM）。'
+    : '区域监测采用 BAH-ENH 产品。GPS 和北斗三号的改正数来自 PPP-B2b，Galileo 的改正数来自 Galileo HAS。PPP 浮点解使用轨道（APC）、钟差和码偏差，PPP-AR 在此基础上使用相位偏差进行模糊度固定。';
   document.title=active.name+' 定位性能监测 · BAH 产品服务';
   for(const b of byId('service-switch').children)b.setAttribute('aria-pressed',String(b.dataset.service===next));
   byId('map-switch').hidden=next!=='global';
